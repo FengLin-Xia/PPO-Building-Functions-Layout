@@ -1,0 +1,7 @@
+Rule Name,Trigger Function,Step Reward,Episode End Reward,Config Parameters
+Main Function Reward,Main Function ID (0-11),Base Reward + Height Reward,Penalty if Ratio < 50%,step_bonus: 2.0, height_weight: 1.0, penalty: 10.0
+Retail/Public Space,Function 13 (Retail), Function 14 (Public Space),Height Reward + Station Proximity Reward,None,height_weight: 2.0, station_weight: 0.5
+Office,Function 15 (Office),Non-ground Bonus,Continuous Segment Reward,non_ground_bonus: 0.5, bonus_per_layer: 1.0
+Green,Function 16 (Green),Rooftop Bonus + Station Adjacency Bonus,None,rooftop_bonus: 6.0, station_adjacency_bonus: 1.0
+Station,Function 17 (Station),Ground Penalty,Horizontal Alignment Reward,ground_penalty: 5.0, alignment_weight: 2.0
+

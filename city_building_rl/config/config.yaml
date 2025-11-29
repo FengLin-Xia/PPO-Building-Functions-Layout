@@ -1,0 +1,118 @@
+functions:
+  main_types:
+    EDU:
+      ids: [0, 1, 2]
+    IND:
+      ids: [3, 4, 5]
+    RES:
+      ids: [6, 7, 8]
+    RND:
+      ids: [9, 10, 11]
+
+  layer_functions:
+    - id: 12
+      name: "residential_layer"
+      enabled: false
+    - id: 13
+      name: "retail"
+      enabled: true
+    - id: 14
+      name: "public_space"
+      enabled: true
+    - id: 15
+      name: "office"
+      enabled: true
+    - id: 16
+      name: "green"
+      enabled: true
+    - id: 17
+      name: "station"
+      enabled: true
+
+reward:
+  main_function:
+    min_ratio: 0.5
+    penalty: 1.0  # 从10.0降到1.0（修复训练问题：降低episode结束惩罚）
+    step_bonus: 5.0  # 从2.0提升到5.0（修复训练问题：增加step奖励，鼓励使用主功能）
+    height_weight: 1.0  # 从0.5提升到1.0（快速救火：提升2倍）
+    height_alpha: 0.1  # 高度衰减系数（可选）
+
+  stack:
+    max_bonus_length: 4
+    bonus_per_layer: 1.0
+
+  retail_public:
+    height_alpha: 0.15
+    height_weight: 2.0  # 从1.0提升到2.0（快速救火：提升2倍）
+    station_beta: 0.2
+    station_weight: 0.5
+
+  office:
+    non_ground_bonus: 0.5
+    ground_penalty: 0.0
+    adjacency_bonus: 0.2
+
+  green:
+    rooftop_bonus: 6.0  # 从3.0提升到6.0（快速救火：提升2倍）
+    station_adjacency_bonus: 1.0
+
+  station:
+    forbid_ground: true
+    ground_penalty: 5.0  # 从50.0降到5.0（快速救火：缩到1/10）
+    alignment_weight: 2.0
+
+env:
+  max_floors_default: 20
+  num_buildings: 10
+  use_global_reward: false
+
+# 1117版本特定配置
+env_1117:
+  max_slot_height: 5  # 固定最大高度
+  monthly_action_budget: 15 # 每月动作预算K（从6增加到10）
+  data_dir: "city_building_rl/data"  # 数据目录，如果提供且episode_months/slots_per_month为null则自动检测
+  episode_months: null  # episode持续月数，null表示从data_dir自动检测，或指定具体值
+  slots_per_month: null  # 每月新增slot数量，null表示从data_dir自动检测，或指定具体值
+
+# 训练配置
+training:
+  # 训练模式：episode 或 timestep
+  mode: "episode"  # episode: 按episode数量停止, timestep: 按总步数停止
+  
+  # Episode 模式配置（当 mode == "episode" 时使用）
+  target_episodes: 100  # 目标episode数量
+  max_timesteps: 2000000  # 安全上限（步数），防止无限训练（100个episode * 约20000步/episode）
+  
+  # Timestep 模式配置（当 mode == "timestep" 时使用）
+  # total_timesteps: 500000
+  
+  # 环境配置
+  n_envs: 1  # 向量环境的并行数量
+  env_config_path: null  # 可选，覆盖默认环境配置文件路径
+  env_type: "building_env_1117"  # 环境类型: "building_env" 或 "building_env_1117"
+  
+  # PPO 超参数
+  ppo:
+    policy: "MlpPolicy"  # 策略网络类型
+    n_steps: 512  # 从1024降到512（修复训练问题：更频繁的更新）
+    batch_size: 64  # 批次大小
+    learning_rate: 3e-4  # 从1e-4提升到3e-4（修复训练问题：提高学习率）
+    gamma: 0.99  # 折扣因子
+    gae_lambda: 0.95  # GAE lambda
+    clip_range: 0.2  # PPO clip range
+    ent_coef: 0.01  # 从0.02降到0.01（修复训练问题：减少过度探索）
+    vf_coef: 0.5  # 价值函数系数
+    max_grad_norm: 0.5  # 梯度裁剪阈值
+    verbose: 1  # 日志详细程度
+  
+  # Checkpoint 配置
+  checkpoint:
+    enabled: true  # 是否启用checkpoint保存
+    save_freq: 50000  # checkpoint保存频率（步数）
+    save_path: "./checkpoints/"  # checkpoint保存目录
+    name_prefix: "ppo_building"  # checkpoint文件名前缀
+  
+  # 输出配置
+  output:
+    model_path: "ppo_building_final"  # 最终模型保存路径
+    progress_bar: false  # 是否显示进度条（需要tqdm和rich）

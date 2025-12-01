@@ -59,6 +59,9 @@ class BuildingEnv1117(gym.Env):
         # 否则使用配置文件中的data_dir
         actual_data_dir = data_dir if data_dir is not None else self.config.env_1117.data_dir
         
+        # 保存data_dir为实例变量，供reset()使用
+        self._data_dir = actual_data_dir
+        
         self.env_1117 = self.config.env_1117
         self.slot_pool = SlotPool(self.config, seed=seed, data_dir=actual_data_dir)
         self.action_executor = ActionExecutor(self.slot_pool, self.config)
@@ -93,6 +96,14 @@ class BuildingEnv1117(gym.Env):
         # 月度动作记录：{month: [(slot_id, function_choice, z, x, y), ...]}
         self.monthly_actions: Dict[int, List[Dict[str, Any]]] = {}
         self.output_dir: Optional[Path] = None  # 在reset时设置默认值
+        
+        # 月度奖励明细记录：{month: [{action_info, reward_details}, ...]}
+        # 仅在推理模式下记录
+        self.monthly_reward_details: Dict[int, List[Dict[str, Any]]] = {}
+        
+        # 月度建造计数：{slot_id: 本月建造次数}，用于限制每月每个slot最多建2层
+        self.monthly_build_count: Dict[int, int] = {}
+        self.episode_end_reward_details: Optional[Dict[str, float]] = None  # episode结束奖励明细
         
         # 当前选中的slot ID（确保观测和动作使用同一个slot）
         self.current_selected_slot_id: Optional[int] = None
@@ -144,21 +155,24 @@ class BuildingEnv1117(gym.Env):
         """
         super().reset(seed=seed)
         
-        # 从options中获取output_dir
+        # 从options中获取output_dir（仅用于推理模式的输出目录）
         output_dir = None
         if options and "output_dir" in options:
             output_dir = options["output_dir"]
         
-        if seed is not None:
-            # 如果提供了output_dir，优先使用；否则使用配置文件中的data_dir
-            actual_data_dir = output_dir if output_dir is not None else self.config.env_1117.data_dir
-            self.slot_pool = SlotPool(self.config, seed=seed, data_dir=actual_data_dir)
-            self.action_executor = ActionExecutor(self.slot_pool, self.config)
+        # 无论seed是否为None，都要重置slot_pool（防止跨episode累积）
+        # 使用__init__时保存的data_dir，确保每个episode使用相同的slot数据源
+        actual_data_dir = self._data_dir
+        # 如果seed为None，使用一个固定值（确保每次reset都重新创建）
+        reset_seed = seed if seed is not None else 0
+        self.slot_pool = SlotPool(self.config, seed=reset_seed, data_dir=actual_data_dir)
+        self.action_executor = ActionExecutor(self.slot_pool, self.config)
         
         self.monthly_action_count = 0
         self.total_reward = 0.0
         self.episode_actions = []
         self.monthly_actions = {}
+        self.monthly_build_count = {}  # 重置月度建造计数
         
         # 设置输出目录（仅在推理模式下）
         if self.mode == "inference":
@@ -381,12 +395,19 @@ class BuildingEnv1117(gym.Env):
         unbuilt_slots = [s for s in available_slots if s.height < s.max_height]
         
         if unbuilt_slots:
-            # 在未建满的slot中，优先选择新加入的slot（本月新增的）
-            new_slots = [s for s in unbuilt_slots if s.month == self.current_month]
-            if new_slots:
-                return new_slots[0]  # 优先选择本月新增的slot
+            # 新增规则：排除本月已建2层的slot（每月每个slot最多建2层）
+            unbuilt_slots = [s for s in unbuilt_slots if self.monthly_build_count.get(s.id, 0) < 2]
+            
+            if unbuilt_slots:
+                # 在未建满的slot中，优先选择新加入的slot（本月新增的）
+                new_slots = [s for s in unbuilt_slots if s.month == self.current_month]
+                if new_slots:
+                    return new_slots[0]  # 优先选择本月新增的slot
+                else:
+                    return unbuilt_slots[0]  # 选择第一个未建满的slot
             else:
-                return unbuilt_slots[0]  # 选择第一个未建满的slot
+                # 所有未建满的slot本月都已建2层，返回None等待下个月
+                return None
         else:
             # 所有slot都已建满，返回None表示episode结束
             return None
@@ -536,20 +557,74 @@ class BuildingEnv1117(gym.Env):
                 # 动作失败，返回惩罚
                 reward = -10.0
                 info = {"error": error_msg, "success": False, "month": self.current_month, "action_mask": action_mask}
+                
+                # 记录失败动作的奖励明细（推理模式下）
+                if self.mode == "inference":
+                    slot = self.slot_pool.get_slot_by_id(slot_id)
+                    if slot:
+                        # 获取功能名称
+                        from ..core.types import is_main_function_id, LayerFunction, get_main_function_type_from_id
+                        if is_main_function_id(function_choice):
+                            # 主功能：获取类型名称
+                            main_type = get_main_function_type_from_id(function_choice, self.config)
+                            function_name = f"MainFunction({main_type.value})" if main_type else f"MainFunction(ID:{function_choice})"
+                        else:
+                            # 层功能：获取层功能名称
+                            layer_func = LayerFunction.from_id(function_choice)
+                            function_name = layer_func.value if layer_func else f"Unknown(ID:{function_choice})"
+                        
+                        reward_detail = {
+                            "building_id": slot_id,
+                            "floor_index": z - 1 if z is not None else None,
+                            "function_id": function_choice,
+                            "function_name": function_name,  # 功能名称
+                            "main_type": slot.main_type.value,  # 主功能类型 (EDU/IND/RES/RND)
+                            "main_func_id": slot.main_func_id,  # 主功能ID
+                            "success": False,
+                            "error": error_msg,
+                            "rewards": {
+                                "total": reward,
+                                "main_function": 0.0,
+                                "retail_public": 0.0,
+                                "office": 0.0,
+                                "green": 0.0,
+                                "station": 0.0,
+                            }
+                        }
+                        if self.current_month not in self.monthly_reward_details:
+                            self.monthly_reward_details[self.current_month] = []
+                        self.monthly_reward_details[self.current_month].append(reward_detail)
             else:
-                # 计算奖励
-                reward = self.reward_engine.compute_step_reward(
-                    city_state=current_state,
-                    building_id=slot_id,
-                    floor_index=z - 1,  # 转换为0-based
-                    action_func_id=function_choice,
-                )
+                # 计算奖励（优化：推理模式下只计算一次详细奖励，避免重复计算）
+                slot = self.slot_pool.get_slot_by_id(slot_id)
+                
+                reward_details = None  # 初始化变量
+                if self.mode == "inference":
+                    # 推理模式：只计算一次详细奖励，从中提取总奖励（避免重复计算）
+                    reward_details = self.reward_engine.compute_step_reward_detailed(
+                        city_state=current_state,
+                        building_id=slot_id,
+                        floor_index=z - 1,  # 转换为0-based
+                        action_func_id=function_choice,
+                    )
+                    reward = reward_details["total"]
+                else:
+                    # 训练模式：只计算总奖励（性能优化）
+                    reward = self.reward_engine.compute_step_reward(
+                        city_state=current_state,
+                        building_id=slot_id,
+                        floor_index=z - 1,  # 转换为0-based
+                        action_func_id=function_choice,
+                    )
                 
                 self.total_reward += reward
                 self.episode_actions.append((slot_id, function_choice, z))
                 
+                # 更新月度建造计数（每月每个slot最多建2层）
+                if slot_id is not None:
+                    self.monthly_build_count[slot_id] = self.monthly_build_count.get(slot_id, 0) + 1
+                
                 # 记录月度动作
-                slot = self.slot_pool.get_slot_by_id(slot_id)
                 if slot:
                     action_record = {
                         "a": function_choice,  # 动作类型（功能ID）
@@ -561,6 +636,38 @@ class BuildingEnv1117(gym.Env):
                     if self.current_month not in self.monthly_actions:
                         self.monthly_actions[self.current_month] = []
                     self.monthly_actions[self.current_month].append(action_record)
+                    
+                    # 记录奖励明细（推理模式下，reward_details已在上面计算）
+                    if self.mode == "inference" and reward_details is not None and slot:
+                        # reward_details已在上面计算完成，这里直接使用
+                        
+                        # 获取功能名称
+                        from ..core.types import is_main_function_id, LayerFunction, get_main_function_type_from_id
+                        if is_main_function_id(function_choice):
+                            # 主功能：获取类型名称
+                            main_type = get_main_function_type_from_id(function_choice, self.config)
+                            function_name = f"MainFunction({main_type.value})" if main_type else f"MainFunction(ID:{function_choice})"
+                        else:
+                            # 层功能：获取层功能名称
+                            layer_func = LayerFunction.from_id(function_choice)
+                            function_name = layer_func.value if layer_func else f"Unknown(ID:{function_choice})"
+                        
+                        reward_detail = {
+                            "building_id": slot_id,
+                            "floor_index": z - 1,
+                            "function_id": function_choice,
+                            "function_name": function_name,  # 功能名称
+                            "main_type": slot.main_type.value,  # 主功能类型 (EDU/IND/RES/RND)
+                            "main_func_id": slot.main_func_id,  # 主功能ID
+                            "x": slot.x,
+                            "y": slot.y,
+                            "z": z,
+                            "success": True,
+                            "rewards": reward_details
+                        }
+                        if self.current_month not in self.monthly_reward_details:
+                            self.monthly_reward_details[self.current_month] = []
+                        self.monthly_reward_details[self.current_month].append(reward_detail)
                 
                 info = {"success": True, "z": z, "month": self.current_month, "action_mask": action_mask}
         
@@ -587,6 +694,11 @@ class BuildingEnv1117(gym.Env):
             # 计算episode结束奖励
             final_state = self.get_state()
             episode_end_reward = self.reward_engine.compute_episode_reward(final_state)
+            
+            # 记录episode结束奖励明细（推理模式下）
+            if self.mode == "inference":
+                self.episode_end_reward_details = self.reward_engine.compute_episode_reward_detailed(final_state)
+            
             reward += episode_end_reward
             # 注意：不需要单独累加episode_end_reward到self.total_reward
             # 因为reward已经包含了episode_end_reward，会在返回后被累加
@@ -616,6 +728,11 @@ class BuildingEnv1117(gym.Env):
                     # 计算episode结束奖励（如果还没有计算过）
                     final_state = self.get_state()
                     episode_end_reward = self.reward_engine.compute_episode_reward(final_state)
+                    
+                    # 记录episode结束奖励明细（推理模式下）
+                    if self.mode == "inference" and self.episode_end_reward_details is None:
+                        self.episode_end_reward_details = self.reward_engine.compute_episode_reward_detailed(final_state)
+                    
                     reward += episode_end_reward
                     self.total_reward += episode_end_reward
                     terminated = True
@@ -640,6 +757,9 @@ class BuildingEnv1117(gym.Env):
         
         self.current_month += 1
         self.monthly_action_count = 0
+        
+        # 重置月度建造计数（新月份开始，所有slot的建造计数清零）
+        self.monthly_build_count = {}
         
         # 添加新月份的slot到池子（slot池逐渐增加）
         self.slot_pool.add_slots_this_month(month=self.current_month)
@@ -781,4 +901,127 @@ class BuildingEnv1117(gym.Env):
             action_strings.append(f"{a}({x},{y},{z}){b}")
         
         return ", ".join(action_strings)
+
+    def _output_monthly_reward_details(self, month: int, silent: bool = False):
+        """
+        输出指定月份的奖励明细（仅在推理模式下）
+        
+        Args:
+            month: 月份编号
+            silent: 如果为True，不输出到控制台
+        """
+        # 安全检查：只在推理模式下输出
+        if self.mode != "inference" or self.output_dir is None:
+            return
+        
+        if month not in self.monthly_reward_details:
+            return
+        
+        reward_details = self.monthly_reward_details[month]
+        
+        # 构建输出内容
+        lines = []
+        lines.append(f"=== Month {month} Reward Details ===")
+        lines.append(f"Total Actions: {len(reward_details)}")
+        lines.append("")
+        
+        for idx, detail in enumerate(reward_details, 1):
+            # 构建动作描述
+            function_name = detail.get('function_name', f"Function({detail['function_id']})")
+            action_desc = f"Action {idx}: Building={detail['building_id']}, Floor={detail['floor_index']}, {function_name}"
+            lines.append(action_desc)
+            
+            # 添加主功能信息
+            main_type = detail.get('main_type')
+            main_func_id = detail.get('main_func_id')
+            if main_type:
+                main_info = f"MainType={main_type}"
+                if main_func_id is not None:
+                    main_info += f", MainFuncID={main_func_id}"
+                lines.append(f"  {main_info}")
+            
+            if not detail.get('success', True):
+                lines.append(f"  Status: FAILED - {detail.get('error', 'Unknown error')}")
+                lines.append(f"  Total Reward: {detail['rewards']['total']:.2f}")
+            else:
+                lines.append(f"  Position: ({detail.get('x', 'N/A')}, {detail.get('y', 'N/A')}, {detail.get('z', 'N/A')})")
+                lines.append(f"  Reward Breakdown:")
+                rewards = detail['rewards']
+                # 按规则名称排序输出
+                rule_names = ['main_function', 'retail_public', 'office', 'green', 'station']
+                for rule_name in rule_names:
+                    if rule_name in rewards:
+                        value = rewards[rule_name]
+                        sign = "+" if value >= 0 else ""
+                        
+                        # 为主功能奖励添加说明
+                        if rule_name == 'main_function' and main_type:
+                            rule_desc = f"{rule_name} ({main_type})"
+                        else:
+                            rule_desc = rule_name
+                        
+                        lines.append(f"    {rule_desc:25s}: {sign}{value:7.2f}")
+                lines.append(f"    {'total':25s}: {rewards['total']:7.2f}")
+            lines.append("")
+        
+        output_text = "\n".join(lines)
+        
+        # 输出到控制台（除非silent模式）
+        if not silent:
+            print(output_text)
+        
+        # 保存到文件
+        output_file = self.output_dir / f"rewards_month_{month:02d}.txt"
+        with open(output_file, 'w', encoding='utf-8') as f:
+            f.write(output_text)
+        if not silent:
+            print(f"Reward details saved to: {output_file}")
+    
+    def output_all_reward_details(self):
+        """
+        输出所有月份的奖励明细和episode结束奖励明细（仅在推理模式下）
+        """
+        # 只在推理模式下输出
+        if self.mode != "inference" or self.output_dir is None:
+            return
+        
+        # 输出所有月份的奖励明细
+        for month in sorted(self.monthly_reward_details.keys()):
+            self._output_monthly_reward_details(month, silent=True)
+        
+        # 输出episode结束奖励明细
+        if self.episode_end_reward_details is not None:
+            lines = []
+            lines.append("=== Episode End Reward Details ===")
+            lines.append("")
+            
+            rewards = self.episode_end_reward_details
+            rule_names = ['main_function', 'retail_public', 'office_continuous', 'green', 'station_alignment']
+            
+            for rule_name in rule_names:
+                if rule_name in rewards:
+                    value = rewards[rule_name]
+                    sign = "+" if value >= 0 else ""
+                    
+                    # 添加说明
+                    description = ""
+                    if rule_name == "office_continuous":
+                        description = " (连续段奖励)"
+                    elif rule_name == "station_alignment":
+                        description = " (车站对齐奖励)"
+                    
+                    lines.append(f"  {rule_name:25s}: {sign}{value:8.2f}{description}")
+            
+            lines.append(f"  {'total':25s}: {rewards['total']:8.2f}")
+            lines.append("")
+            
+            output_text = "\n".join(lines)
+            
+            # 保存到文件
+            output_file = self.output_dir / "rewards_episode_end.txt"
+            with open(output_file, 'w', encoding='utf-8') as f:
+                f.write(output_text)
+            
+            print(f"\nEpisode end reward details saved to: {output_file}")
+            print(output_text)
 

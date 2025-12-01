@@ -155,11 +155,24 @@ def main():
     # 确保所有月份的动作都已输出
     env.output_all_monthly_actions()
     
+    # 输出所有奖励明细
+    env.output_all_reward_details()
+    
     # 统计输出文件
-    output_files = list(output_dir.glob("actions_month_*.txt"))
-    print(f"\nGenerated {len(output_files)} action files:")
-    for f in sorted(output_files):
+    action_files = list(output_dir.glob("actions_month_*.txt"))
+    reward_files = list(output_dir.glob("rewards_month_*.txt"))
+    episode_end_file = output_dir / "rewards_episode_end.txt"
+    
+    print(f"\nGenerated {len(action_files)} action files:")
+    for f in sorted(action_files):
         print(f"  - {f.name}")
+    
+    if reward_files or episode_end_file.exists():
+        print(f"\nGenerated {len(reward_files)} reward detail files:")
+        for f in sorted(reward_files):
+            print(f"  - {f.name}")
+        if episode_end_file.exists():
+            print(f"  - {episode_end_file.name}")
     
     # ========= 6. 保存推理摘要 =========
     summary_file = output_dir / "inference_summary.txt"
@@ -174,7 +187,8 @@ def main():
         f.write(f"Total reward (manual): {total_reward:.2f}\n")
         f.write(f"Total reward (from env): {env_total_reward:.2f}\n")
         f.write(f"Final month: {env.current_month}\n")
-        f.write(f"Output files: {len(output_files)}\n")
+        f.write(f"Action files: {len(action_files)}\n")
+        f.write(f"Reward detail files: {len(reward_files)}\n")
     
     print(f"\nSummary saved to: {summary_file}")
     print("\n[OK] Inference completed successfully!")

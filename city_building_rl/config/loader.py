@@ -25,6 +25,11 @@ class RewardMainFunctionConfig:
     step_bonus: float = 0.8  # 主功能ID在step时的基础奖励
     height_weight: float = 0.5  # 高度奖励权重（可选，类似RETAIL）
     height_alpha: float = 0.1  # 高度衰减系数（可选）
+    ratio_penalty_scale: float = 10.0  # 线性惩罚的scale参数
+    ratio_penalty_min_floors: int = 1  # 前N层不惩罚（1=前1层不惩罚）
+    ind_ground_weight: float = 2.0  # IND底层奖励权重（类似retail/public）
+    ind_ground_alpha: float = 0.15  # IND底层奖励衰减系数（类似retail/public）
+    ind_non_ground_penalty: float = 5.0  # IND底层外惩罚（floor_index > 0时给惩罚）
 
 
 @dataclass
@@ -39,6 +44,7 @@ class RewardRetailPublicConfig:
     height_weight: float
     station_beta: float
     station_weight: float
+    non_ground_penalty: float = 5.0  # 底层外惩罚（floor_index > 0时给惩罚）
 
 
 @dataclass
@@ -317,6 +323,11 @@ def load_config(path: str | None = None) -> GlobalConfig:
             step_bonus=reward_cfg["main_function"].get("step_bonus", 0.8),
             height_weight=reward_cfg["main_function"].get("height_weight", 0.5),
             height_alpha=reward_cfg["main_function"].get("height_alpha", 0.1),
+            ratio_penalty_scale=reward_cfg["main_function"].get("ratio_penalty_scale", 10.0),
+            ratio_penalty_min_floors=reward_cfg["main_function"].get("ratio_penalty_min_floors", 1),
+            ind_ground_weight=reward_cfg["main_function"].get("ind_ground_weight", 2.0),
+            ind_ground_alpha=reward_cfg["main_function"].get("ind_ground_alpha", 0.15),
+            ind_non_ground_penalty=reward_cfg["main_function"].get("ind_non_ground_penalty", 5.0),
         ),
         reward_stack=RewardStackConfig(
             max_bonus_length=reward_cfg["stack"]["max_bonus_length"],
@@ -327,6 +338,7 @@ def load_config(path: str | None = None) -> GlobalConfig:
             height_weight=reward_cfg["retail_public"]["height_weight"],
             station_beta=reward_cfg["retail_public"]["station_beta"],
             station_weight=reward_cfg["retail_public"]["station_weight"],
+            non_ground_penalty=reward_cfg["retail_public"].get("non_ground_penalty", 5.0),
         ),
         reward_office=RewardOfficeConfig(
             non_ground_bonus=reward_cfg["office"]["non_ground_bonus"],

@@ -1,0 +1,12 @@
+Inference Summary
+============================================================
+Model: ppo_building_final.zip
+Config: city_building_rl/config/config.yaml
+Seed: 42
+Deterministic: True
+Total steps: 975
+Total reward (manual): 2149.85
+Total reward (from env): 2185.65
+Final month: 66
+Action files: 66
+Reward detail files: 65

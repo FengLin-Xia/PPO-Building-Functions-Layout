@@ -1,0 +1,46 @@
+=== Month 27 Reward Details ===
+Total Actions: 4
+
+Action 1: Building=107, Floor=0, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (137.6, 90.2, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   7.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    7.00
+
+Action 2: Building=107, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (137.6, 90.2, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70
+
+Action 3: Building=108, Floor=0, office
+  MainType=IND, MainFuncID=3
+  Position: (101.4, 80.7, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 4: Building=108, Floor=1, office
+  MainType=IND, MainFuncID=3
+  Position: (101.4, 80.7, 2)
+  Reward Breakdown:
+    main_function (IND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50

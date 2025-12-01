@@ -32,7 +32,11 @@ class RetailPublicRule(RewardRule):
         height_reward = max(0.0, 1.0 - rp_cfg.height_alpha * floor_index)
         reward += rp_cfg.height_weight * height_reward
 
-        # 2) 车站靠近奖励（基于当前城市状态）
+        # 2) 底层外惩罚（禁止出现在底层外，底层定义为最下面两层：floor_index=0和1）
+        if floor_index >= 2:
+            reward -= rp_cfg.non_ground_penalty
+
+        # 3) 车站靠近奖励（基于当前城市状态）
         building = city_state.get_building_by_id(building_id)
         station_floors = building.get_station_floors()
         if station_floors:
@@ -213,96 +217,115 @@ class MainFunctionRatioRule(RewardRule):
         action_func_id: int,
     ) -> float:
         """
-        主功能ID在step时的奖励
+        主功能占比约束惩罚（step实时计算）
+        
+        逻辑：
+        - 主功能 action：返回 0（约束惩罚为 0，基础奖励由现有逻辑处理）
+        - 非主功能 action：检查当前 slot 的主功能占比，如果低于 min_ratio 则给线性惩罚
         
         Args:
-            action_func_id: 功能ID，如果是主功能ID (0-11) 则给予奖励
-        
+            action_func_id: 功能ID
+            
         Returns:
-            奖励值
+            约束惩罚值（负数或0）
         """
         from ..core.types import is_main_function_id
         
-        # 只处理主功能ID (0-11)
-        if not is_main_function_id(action_func_id):
-            return 0.0
+        # 1. 主功能 action：只输出约束惩罚（这里为0），基础奖励由现有逻辑处理
+        if is_main_function_id(action_func_id):
+            # 检查该主功能ID是否是该slot的具体主功能ID
+            building = city_state.get_building_by_id(building_id)
+            if building is None:
+                return 0.0
+            
+            # 如果slot有main_func_id，只允许该具体ID
+            if hasattr(building, 'main_func_id') and building.main_func_id is not None:
+                if action_func_id != building.main_func_id:
+                    return 0.0
+            else:
+                # 向后兼容：如果没有main_func_id，检查是否属于该slot的主功能类型
+                main_type_ids = self.cfg.main_types[building.main_type.value].ids
+                if action_func_id not in main_type_ids:
+                    return 0.0
+            
+            # 主功能的基础奖励（step_bonus + height_reward）由现有逻辑处理
+            # 这里只负责约束惩罚，主功能 action 的约束惩罚为 0
+            mf_cfg = self.cfg.reward_main
+            reward = 0.0
+            
+            # 检查是否是IND主功能（工厂）
+            from ..core.types import get_main_function_type_from_id
+            main_type = get_main_function_type_from_id(action_func_id, self.cfg)
+            is_ind = (main_type == MainFunctionType.IND)
+            
+            # 1) 基础奖励
+            reward += mf_cfg.step_bonus
+            
+            # 2) 高度奖励
+            if is_ind:
+                # IND（工厂）：使用专门的底层奖励（类似retail/public）
+                if mf_cfg.ind_ground_weight > 0:
+                    height_reward = max(0.0, 1.0 - mf_cfg.ind_ground_alpha * floor_index)
+                    reward += mf_cfg.ind_ground_weight * height_reward
+                
+                # IND底层外惩罚（禁止出现在底层外，底层定义为最下面两层：floor_index=0和1）
+                if floor_index >= 2:
+                    reward -= mf_cfg.ind_non_ground_penalty
+            else:
+                # 其他主功能：使用通用高度奖励（可选，但权重较低）
+                if mf_cfg.height_weight > 0:
+                    height_reward = max(0.0, 1.0 - mf_cfg.height_alpha * floor_index)
+                    reward += mf_cfg.height_weight * height_reward
+            
+            return reward
         
-        # 检查该主功能ID是否是该slot的具体主功能ID
+        # 2. 非主功能 action：检查约束并计算惩罚
         building = city_state.get_building_by_id(building_id)
         if building is None:
             return 0.0
         
-        # 如果slot有main_func_id，只允许该具体ID
-        if hasattr(building, 'main_func_id') and building.main_func_id is not None:
-            if action_func_id != building.main_func_id:
-                return 0.0
-        else:
-            # 向后兼容：如果没有main_func_id，检查是否属于该slot的主功能类型
-            main_type_ids = self.cfg.main_types[building.main_type.value].ids
-            if action_func_id not in main_type_ids:
-                return 0.0
-        
+        # 3. 早期保护：前N层不惩罚，避免抖动
+        # 注意：此时已经是 action 之后的状态（next_state）
+        total_floors = building.height
         mf_cfg = self.cfg.reward_main
-        reward = 0.0
+        if total_floors <= mf_cfg.ratio_penalty_min_floors:
+            return 0.0
         
-        # 1) 基础奖励
-        reward += mf_cfg.step_bonus
+        # 4. 计算 action 之后的主功能占比
+        if hasattr(building, 'main_func_id') and building.main_func_id is not None:
+            # 只统计slot自带的具体主功能ID
+            target_main_func_id = building.main_func_id
+            main_count = sum(
+                1
+                for func_id in building.layers.values()
+                if func_id == target_main_func_id
+            )
+        else:
+            # 向后兼容：如果没有main_func_id，统计该类型的所有主功能ID
+            main_type_ids = self.cfg.main_types[building.main_type.value].ids
+            main_count = sum(
+                1
+                for func_id in building.layers.values()
+                if is_main_function_id(func_id) and func_id in main_type_ids
+            )
         
-        # 2) 高度奖励（可选，类似RETAIL，但权重较低）
-        if mf_cfg.height_weight > 0:
-            height_reward = max(0.0, 1.0 - mf_cfg.height_alpha * floor_index)
-            reward += mf_cfg.height_weight * height_reward
+        ratio = main_count / total_floors if total_floors > 0 else 0.0
         
-        return reward
+        # 5. 线性惩罚
+        if ratio < mf_cfg.min_ratio:
+            penalty = -mf_cfg.ratio_penalty_scale * (mf_cfg.min_ratio - ratio)
+            return penalty
+        
+        return 0.0
 
     def on_episode_end(self, city_state: SlotCityState) -> float:
         """
-        episode 结束时，对每栋建筑检查：
-        - 若主功能对应功能体积/层数比例 < min_ratio，则给予 penalty。
-        """
-        mf_cfg = self.cfg.reward_main
-        penalty_total = 0.0
-
-        # 简化：先按"楼层数比例"近似，真实体积之后可替换
-        from ..core.types import is_main_function_id
+        episode 结束时的奖励（已改为 step 实时惩罚，这里不再惩罚）
         
-        for b in city_state.buildings:
-            # 兼容Slot和BuildingState
-            if hasattr(b, 'layers'):
-                # Slot结构：使用layers字典，存储的是功能ID (0-17)
-                total_floors = len(b.layers)
-                if total_floors == 0:
-                    continue
-                
-                # 获取该slot的主功能ID（优先使用具体ID，否则使用类型的所有ID）
-                if hasattr(b, 'main_func_id') and b.main_func_id is not None:
-                    # 只统计slot自带的具体主功能ID
-                    target_main_func_id = b.main_func_id
-                    main_count = sum(
-                        1
-                        for func_id in b.layers.values()
-                        if func_id == target_main_func_id
-                    )
-                else:
-                    # 向后兼容：如果没有main_func_id，统计该类型的所有主功能ID
-                    main_type_ids = self.cfg.main_types[b.main_type.value].ids
-                    main_count = sum(
-                        1
-                        for func_id in b.layers.values()
-                        if is_main_function_id(func_id) and func_id in main_type_ids
-                    )
-            else:
-                # BuildingState结构：使用floors列表
-                total_floors = len(b.floors)
-                if total_floors == 0:
-                    continue
-                # BuildingState中存储的是LayerFunction，需要检查是否属于主功能相关的层功能
-                # 这里暂时简化处理，因为BuildingState版本中主功能占比的计算逻辑不同
-                main_count = 0  # TODO: 实现BuildingState的主功能占比计算
-            
-            ratio = main_count / total_floors if total_floors > 0 else 0.0
-
-            if ratio < mf_cfg.min_ratio:
-                penalty_total -= mf_cfg.penalty
-
-        return penalty_total
+        注意：主功能占比约束惩罚已改为在 on_step 中实时计算，
+        这里不再需要 episode_end 惩罚。如果后续发现需要弱兜底，
+        可以在这里添加。
+        """
+        # 完全删除 episode_end 惩罚，改为 step 实时惩罚
+        # 如果后续发现需要弱兜底，可以在这里添加
+        return 0.0

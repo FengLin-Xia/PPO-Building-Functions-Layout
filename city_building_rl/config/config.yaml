@@ -32,10 +32,16 @@ functions:
 reward:
   main_function:
     min_ratio: 0.5
-    penalty: 1.0  # 从10.0降到1.0（修复训练问题：降低episode结束惩罚）
+    penalty: 1.0  # 保留但不再使用（episode结束惩罚已改为step实时惩罚）
     step_bonus: 5.0  # 从2.0提升到5.0（修复训练问题：增加step奖励，鼓励使用主功能）
     height_weight: 1.0  # 从0.5提升到1.0（快速救火：提升2倍）
     height_alpha: 0.1  # 高度衰减系数（可选）
+    ratio_penalty_scale: 30.0  # 线性惩罚的scale参数（从10.0提升到30.0，增强主功能占比约束）
+    ratio_penalty_min_floors: 1  # 前N层不惩罚（1=前1层不惩罚，避免早期抖动）
+    # IND（工厂）底层奖励和惩罚配置
+    ind_ground_weight: 2.0  # IND底层奖励权重（类似retail/public）
+    ind_ground_alpha: 0.15  # IND底层奖励衰减系数（类似retail/public）
+    ind_non_ground_penalty: 5.0  # IND底层外惩罚（floor_index >= 2时给惩罚，底层定义为最下面两层：floor_index=0和1）
 
   stack:
     max_bonus_length: 4
@@ -46,6 +52,7 @@ reward:
     height_weight: 2.0  # 从1.0提升到2.0（快速救火：提升2倍）
     station_beta: 0.2
     station_weight: 0.5
+    non_ground_penalty: 5.0  # 底层外惩罚（floor_index >= 2时给惩罚，底层定义为最下面两层：floor_index=0和1）
 
   office:
     non_ground_bonus: 0.5
@@ -80,8 +87,8 @@ training:
   mode: "episode"  # episode: 按episode数量停止, timestep: 按总步数停止
   
   # Episode 模式配置（当 mode == "episode" 时使用）
-  target_episodes: 100  # 目标episode数量
-  max_timesteps: 2000000  # 安全上限（步数），防止无限训练（100个episode * 约20000步/episode）
+  target_episodes: 2000  # 目标episode数量（测试用）
+  max_timesteps: 2000000  # 安全上限（步数），防止无限训练（50个episode * 约20000步/episode）
   
   # Timestep 模式配置（当 mode == "timestep" 时使用）
   # total_timesteps: 500000

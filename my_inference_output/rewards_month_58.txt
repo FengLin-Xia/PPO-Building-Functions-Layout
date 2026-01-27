@@ -65,18 +65,18 @@ Action 6: Building=204, Floor=4, MainFunction(RES)
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :   -4.40
 
-Action 7: Building=204, Floor=5, MainFunction(RES)
+Action 7: Building=204, Floor=5, green
   MainType=RES, MainFuncID=8
   Position: (72.4, 75.2, 6)
   Reward Breakdown:
-    main_function (RES)      : +   5.50
+    main_function (RES)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.50
+    total                    :    0.00
 
 Action 8: Building=207, Floor=2, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -89,16 +89,16 @@ Action 8: Building=207, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 9: Building=207, Floor=3, MainFunction(RND)
+Action 9: Building=207, Floor=3, green
   MainType=RND, MainFuncID=11
   Position: (81.8, 79.1, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    6.00
 
 Action 10: Building=208, Floor=2, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -111,13 +111,13 @@ Action 10: Building=208, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 11: Building=208, Floor=3, MainFunction(RND)
+Action 11: Building=208, Floor=3, green
   MainType=RND, MainFuncID=11
   Position: (69.7, 77.6, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    6.00

@@ -1,16 +1,16 @@
 === Month 45 Reward Details ===
 Total Actions: 15
 
-Action 1: Building=169, Floor=0, retail
+Action 1: Building=169, Floor=0, station
   MainType=RND, MainFuncID=10
   Position: (92.9, 80.8, 1)
   Reward Breakdown:
     main_function (RND)      : +   0.00
-    retail_public            : +   2.00
+    retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
-    station                  : +   0.00
-    total                    :    2.00
+    station                  :   -5.00
+    total                    :   -5.00
 
 Action 2: Building=170, Floor=0, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -56,16 +56,16 @@ Action 5: Building=171, Floor=1, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.90
 
-Action 6: Building=148, Floor=12, MainFunction(RND)
+Action 6: Building=148, Floor=12, green
   MainType=RND, MainFuncID=11
   Position: (75.1, 75.8, 13)
   Reward Breakdown:
-    main_function (RND)      : +   5.00
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.00
+    total                    :    0.00
 
 Action 7: Building=148, Floor=13, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -78,16 +78,16 @@ Action 7: Building=148, Floor=13, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.00
 
-Action 8: Building=157, Floor=6, MainFunction(RND)
+Action 8: Building=157, Floor=6, green
   MainType=RND, MainFuncID=11
   Position: (72.7, 72.2, 7)
   Reward Breakdown:
-    main_function (RND)      : +   5.40
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.40
+    total                    :    6.00
 
 Action 9: Building=158, Floor=4, MainFunction(RES)
   MainType=RES, MainFuncID=8
@@ -100,16 +100,16 @@ Action 9: Building=158, Floor=4, MainFunction(RES)
     station                  : +   0.00
     total                    :    5.60
 
-Action 10: Building=158, Floor=5, MainFunction(RES)
+Action 10: Building=158, Floor=5, green
   MainType=RES, MainFuncID=8
   Position: (78.8, 79.4, 6)
   Reward Breakdown:
-    main_function (RES)      : +   5.50
+    main_function (RES)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.50
+    total                    :    6.00
 
 Action 11: Building=159, Floor=2, MainFunction(RES)
   MainType=RES, MainFuncID=8
@@ -122,16 +122,16 @@ Action 11: Building=159, Floor=2, MainFunction(RES)
     station                  : +   0.00
     total                    :    5.80
 
-Action 12: Building=159, Floor=3, MainFunction(RES)
+Action 12: Building=159, Floor=3, green
   MainType=RES, MainFuncID=8
   Position: (69.6, 72.6, 4)
   Reward Breakdown:
-    main_function (RES)      : +   5.70
+    main_function (RES)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    6.00
 
 Action 13: Building=160, Floor=2, MainFunction(RES)
   MainType=RES, MainFuncID=8
@@ -153,15 +153,15 @@ Action 14: Building=160, Floor=3, MainFunction(RES)
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    0.70
 
-Action 15: Building=162, Floor=2, MainFunction(RND)
+Action 15: Building=162, Floor=2, green
   MainType=RND, MainFuncID=11
   Position: (85.4, 71.1, 3)
   Reward Breakdown:
-    main_function (RND)      : +   5.80
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.80
+    total                    :    6.00

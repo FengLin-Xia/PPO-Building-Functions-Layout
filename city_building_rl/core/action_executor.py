@@ -60,12 +60,38 @@ class ActionExecutor:
             if slot.main_func_id is not None:
                 # 只允许slot自带的具体主功能ID
                 if function_choice != slot.main_func_id:
-                    return False, f"Function {function_choice} does not match slot's main function ID {slot.main_func_id}"
+                    # 特殊规则：允许RES主功能在RND类型slot上使用
+                    if slot.main_type == MainFunctionType.RND:
+                        res_ids = self.config.main_types["RES"].ids
+                        if function_choice in res_ids:
+                            res_in_rnd_cfg = self.config.reward_main.res_in_rnd
+                            if res_in_rnd_cfg.enabled and res_in_rnd_cfg.allow_cross_type:
+                                # 允许使用
+                                pass
+                            else:
+                                return False, f"Function {function_choice} does not match slot's main function ID {slot.main_func_id}"
+                        else:
+                            return False, f"Function {function_choice} does not match slot's main function ID {slot.main_func_id}"
+                    else:
+                        return False, f"Function {function_choice} does not match slot's main function ID {slot.main_func_id}"
             else:
                 # 向后兼容：如果没有main_func_id，检查是否属于该slot的主功能类型
                 main_type_ids = self.config.main_types[slot.main_type.value].ids
                 if function_choice not in main_type_ids:
-                    return False, f"Function {function_choice} does not match slot's main type {slot.main_type.value}"
+                    # 特殊规则：允许RES主功能在RND类型slot上使用
+                    if slot.main_type == MainFunctionType.RND:
+                        res_ids = self.config.main_types["RES"].ids
+                        if function_choice in res_ids:
+                            res_in_rnd_cfg = self.config.reward_main.res_in_rnd
+                            if res_in_rnd_cfg.enabled and res_in_rnd_cfg.allow_cross_type:
+                                # 允许使用
+                                pass
+                            else:
+                                return False, f"Function {function_choice} does not match slot's main type {slot.main_type.value}"
+                        else:
+                            return False, f"Function {function_choice} does not match slot's main type {slot.main_type.value}"
+                    else:
+                        return False, f"Function {function_choice} does not match slot's main type {slot.main_type.value}"
         
         return True, None
     
@@ -123,6 +149,16 @@ class ActionExecutor:
                 is_valid, _ = self.is_action_valid(slot.id, slot.main_func_id)
                 if is_valid:
                     legal_actions.append((slot.id, slot.main_func_id))
+                
+                # 特殊规则：如果是RND类型slot，也允许RES主功能ID
+                if slot.main_type == MainFunctionType.RND:
+                    res_in_rnd_cfg = self.config.reward_main.res_in_rnd
+                    if res_in_rnd_cfg.enabled and res_in_rnd_cfg.allow_cross_type:
+                        res_ids = self.config.main_types["RES"].ids
+                        for res_id in res_ids:
+                            is_valid, _ = self.is_action_valid(slot.id, res_id)
+                            if is_valid:
+                                legal_actions.append((slot.id, res_id))
             else:
                 # 向后兼容：如果没有main_func_id，允许该类型的所有主功能ID
                 main_type_ids = self.config.main_types[slot.main_type.value].ids
@@ -130,6 +166,16 @@ class ActionExecutor:
                     is_valid, _ = self.is_action_valid(slot.id, main_id)
                     if is_valid:
                         legal_actions.append((slot.id, main_id))
+                
+                # 特殊规则：如果是RND类型slot，也允许RES主功能ID
+                if slot.main_type == MainFunctionType.RND:
+                    res_in_rnd_cfg = self.config.reward_main.res_in_rnd
+                    if res_in_rnd_cfg.enabled and res_in_rnd_cfg.allow_cross_type:
+                        res_ids = self.config.main_types["RES"].ids
+                        for res_id in res_ids:
+                            is_valid, _ = self.is_action_valid(slot.id, res_id)
+                            if is_valid:
+                                legal_actions.append((slot.id, res_id))
         
         return legal_actions
 

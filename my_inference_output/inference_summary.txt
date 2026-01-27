@@ -5,8 +5,8 @@ Config: city_building_rl/config/config.yaml
 Seed: 42
 Deterministic: True
 Total steps: 975
-Total reward (manual): 2149.85
-Total reward (from env): 2185.65
+Total reward (manual): 2293.18
+Total reward (from env): 2328.98
 Final month: 66
 Action files: 66
 Reward detail files: 65

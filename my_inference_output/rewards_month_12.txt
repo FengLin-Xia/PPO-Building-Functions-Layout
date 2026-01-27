@@ -1,16 +1,16 @@
 === Month 12 Reward Details ===
 Total Actions: 12
 
-Action 1: Building=38, Floor=0, green
+Action 1: Building=38, Floor=0, retail
   MainType=EDU, MainFuncID=1
   Position: (106.4, 124.1, 1)
   Reward Breakdown:
     main_function (EDU)      : +   0.00
-    retail_public            : +   0.00
+    retail_public            : +   2.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    0.00
+    total                    :    2.00
 
 Action 2: Building=38, Floor=1, MainFunction(EDU)
   MainType=EDU, MainFuncID=1
@@ -45,7 +45,7 @@ Action 4: Building=39, Floor=1, MainFunction(EDU)
     station                  : +   0.00
     total                    :    5.90
 
-Action 5: Building=40, Floor=0, office
+Action 5: Building=40, Floor=0, green
   MainType=EDU, MainFuncID=1
   Position: (118.5, 119.9, 1)
   Reward Breakdown:

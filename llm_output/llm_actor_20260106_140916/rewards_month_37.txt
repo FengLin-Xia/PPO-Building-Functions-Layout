@@ -1,0 +1,46 @@
+=== Month 37 Reward Details ===
+Total Actions: 4
+
+Action 1: Building=146, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (99.3, 81.2, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=147, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (99.2, 76.0, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=148, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (79.8, 74.2, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=148, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (79.8, 74.2, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90

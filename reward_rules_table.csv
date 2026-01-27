@@ -5,3 +5,10 @@ Office,Function 15 (Office),Non-ground Bonus,Continuous Segment Reward,non_groun
 Green,Function 16 (Green),Rooftop Bonus + Station Adjacency Bonus,None,rooftop_bonus: 6.0, station_adjacency_bonus: 1.0,
 Station,Function 17 (Station),Ground Penalty,Horizontal Alignment Reward,ground_penalty: 5.0, alignment_weight: 2.0,
 
+
+
+
+
+
+
+

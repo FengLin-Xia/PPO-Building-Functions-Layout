@@ -34,13 +34,13 @@ Action 3: Building=1, Floor=0, green
     station                  : +   0.00
     total                    :    0.00
 
-Action 4: Building=1, Floor=1, public_space
+Action 4: Building=1, Floor=1, green
   MainType=IND, MainFuncID=5
   Position: (120.0, 82.6, 2)
   Reward Breakdown:
     main_function (IND)      :  -15.00
-    retail_public            : +   1.70
+    retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :  -13.30
+    total                    :  -15.00

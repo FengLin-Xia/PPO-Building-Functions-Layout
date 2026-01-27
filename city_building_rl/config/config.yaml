@@ -27,7 +27,7 @@ functions:
       enabled: true
     - id: 17
       name: "station"
-      enabled: true
+      enabled: false
 
 reward:
   main_function:
@@ -42,6 +42,13 @@ reward:
     ind_ground_weight: 2.0  # IND底层奖励权重（类似retail/public）
     ind_ground_alpha: 0.15  # IND底层奖励衰减系数（类似retail/public）
     ind_non_ground_penalty: 5.0  # IND底层外惩罚（floor_index >= 2时给惩罚，底层定义为最下面两层：floor_index=0和1）
+    # RES在RND类型slot上的特殊规则
+    res_in_rnd:
+      enabled: true  # 是否启用RES在RND类型slot上的特殊规则
+      allow_cross_type: true  # 允许RES在RND类型slot上使用
+      top_proximity_weight: 2.0  # 靠近顶层奖励权重（次顶层最高奖励）
+      top_proximity_alpha: 0.2  # 距离顶层衰减系数
+      top_floor_bonus: 0.0  # 顶层奖励（设为0，留给green）
 
   stack:
     max_bonus_length: 4
@@ -52,7 +59,7 @@ reward:
     height_weight: 2.0  # 从1.0提升到2.0（快速救火：提升2倍）
     station_beta: 0.2
     station_weight: 0.5
-    non_ground_penalty: 5.0  # 底层外惩罚（floor_index >= 2时给惩罚，底层定义为最下面两层：floor_index=0和1）
+    non_ground_penalty: 30.0  # 底层外惩罚（从10.0提高到30.0，强烈禁止零售出现在高层，floor_index >= 2时给惩罚，底层定义为最下面两层：floor_index=0和1）
 
   office:
     non_ground_bonus: 0.5
@@ -60,13 +67,24 @@ reward:
     adjacency_bonus: 0.2
 
   green:
-    rooftop_bonus: 6.0  # 从3.0提升到6.0（快速救火：提升2倍）
+    rooftop_bonus: 35.0  # 从20.0提高到35.0（修复顶层奖励被主功能占比惩罚抵消的问题，确保净收益足够高，即使主功能占比惩罚-9.0，净收益仍有+26.0）
     station_adjacency_bonus: 1.0
+    consecutive_penalty_threshold: 2  # 绿地连续段阈值，超过此值会惩罚（从通用规则的3层降低到2层，更严格）
+    consecutive_penalty_per_layer: 10.0  # 每超过阈值1层扣10.0分（针对绿地连续段问题的专门惩罚）
+    min_height_for_rooftop: 3  # 顶层奖励的最小建筑高度（从5降低到3，让更多建筑有顶层奖励）
+    max_count_low_building: 2  # 低建筑（高度<=4层）允许的最大green数量（从1增加到2，放宽限制）
+    max_count_high_building: 4  # 高建筑（高度>4层）允许的最大green数量（从2增加到3，放宽限制）
+    count_exceed_penalty: 3.0  # 每超过1个green的惩罚值（从5.0降低到3.0，减少惩罚强度）
 
   station:
     forbid_ground: true
     ground_penalty: 5.0  # 从50.0降到5.0（快速救火：缩到1/10）
     alignment_weight: 2.0
+
+  consecutive_penalty:
+    enabled: true
+    penalty_per_layer: 5.0  # 每超过阈值1层扣5.0分（从2.0提高到5.0，增强连续段惩罚效果）
+    threshold: 3  # 所有功能（包括主功能和层功能）的连续段阈值，从5层降低到3层，让惩罚更早生效
 
 env:
   max_floors_default: 20
@@ -76,7 +94,7 @@ env:
 # 1117版本特定配置
 env_1117:
   max_slot_height: 5  # 固定最大高度
-  monthly_action_budget: 15 # 每月动作预算K（从6增加到10）
+  monthly_action_budget: 20 # 每月动作预算（从15增加到20，解决slot无法全部完成的问题）
   data_dir: "city_building_rl/data"  # 数据目录，如果提供且episode_months/slots_per_month为null则自动检测
   episode_months: null  # episode持续月数，null表示从data_dir自动检测，或指定具体值
   slots_per_month: null  # 每月新增slot数量，null表示从data_dir自动检测，或指定具体值
@@ -87,8 +105,8 @@ training:
   mode: "episode"  # episode: 按episode数量停止, timestep: 按总步数停止
   
   # Episode 模式配置（当 mode == "episode" 时使用）
-  target_episodes: 2000  # 目标episode数量（测试用）
-  max_timesteps: 2000000  # 安全上限（步数），防止无限训练（50个episode * 约20000步/episode）
+  target_episodes: 3000  # 目标episode数量（测试用）
+  max_timesteps: 9000000  # 安全上限（步数），防止无限训练（5000个episode * 约800步/episode，留足够余量）
   
   # Timestep 模式配置（当 mode == "timestep" 时使用）
   # total_timesteps: 500000
@@ -103,12 +121,12 @@ training:
     policy: "MlpPolicy"  # 策略网络类型
     n_steps: 512  # 从1024降到512（修复训练问题：更频繁的更新）
     batch_size: 64  # 批次大小
-    learning_rate: 3e-4  # 从1e-4提升到3e-4（修复训练问题：提高学习率）
+    learning_rate: 2e-4  # 从3e-4降低到2e-4（修复训练不稳定：3600+episode后loss仍在80-20波动，说明学习率太高）
     gamma: 0.99  # 折扣因子
     gae_lambda: 0.95  # GAE lambda
     clip_range: 0.2  # PPO clip range
     ent_coef: 0.01  # 从0.02降到0.01（修复训练问题：减少过度探索）
-    vf_coef: 0.5  # 价值函数系数
+    vf_coef: 1.0  # 价值函数系数（从0.5增加到1.0，修复value loss波动大的问题）
     max_grad_norm: 0.5  # 梯度裁剪阈值
     verbose: 1  # 日志详细程度
   

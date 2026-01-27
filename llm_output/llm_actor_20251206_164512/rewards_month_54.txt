@@ -1,0 +1,68 @@
+=== Month 54 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=197, Floor=0, retail
+  MainType=EDU, MainFuncID=0
+  Position: (88.0, 101.0, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 2: Building=198, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (63.0, 70.1, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=198, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (63.0, 70.1, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 4: Building=199, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (68.6, 63.9, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 5: Building=199, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (68.6, 63.9, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 6: Building=200, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (88.0, 101.0, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00

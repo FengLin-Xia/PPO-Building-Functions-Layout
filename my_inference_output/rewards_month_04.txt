@@ -23,16 +23,16 @@ Action 2: Building=8, Floor=1, MainFunction(EDU)
     station                  : +   0.00
     total                    :    5.90
 
-Action 3: Building=9, Floor=0, retail
+Action 3: Building=9, Floor=0, office
   MainType=EDU, MainFuncID=1
   Position: (116.6, 117.6, 1)
   Reward Breakdown:
     main_function (EDU)      : +   0.00
-    retail_public            : +   2.00
+    retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    2.00
+    total                    :    0.00
 
 Action 4: Building=9, Floor=1, MainFunction(EDU)
   MainType=EDU, MainFuncID=1
@@ -56,79 +56,79 @@ Action 5: Building=10, Floor=0, MainFunction(EDU)
     station                  : +   0.00
     total                    :    6.00
 
-Action 6: Building=10, Floor=1, MainFunction(EDU)
+Action 6: Building=10, Floor=1, green
   MainType=EDU, MainFuncID=0
   Position: (109.3, 124.0, 2)
   Reward Breakdown:
-    main_function (EDU)      : +   5.90
+    main_function (EDU)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.90
+    total                    :    0.00
 
-Action 7: Building=2, Floor=4, retail
+Action 7: Building=2, Floor=4, public_space
   MainType=EDU, MainFuncID=0
   Position: (110.0, 121.5, 5)
   Reward Breakdown:
-    main_function (EDU)      :   -3.00
-    retail_public            :   -4.20
+    main_function (EDU)      : +   0.00
+    retail_public            :   -9.20
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :   -7.20
+    total                    :   -9.20
 
-Action 8: Building=2, Floor=5, station
+Action 8: Building=2, Floor=5, green
   MainType=EDU, MainFuncID=0
   Position: (110.0, 121.5, 6)
   Reward Breakdown:
-    main_function (EDU)      :   -5.00
+    main_function (EDU)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :   -5.00
+    total                    :    0.00
 
-Action 9: Building=3, Floor=4, MainFunction(EDU)
+Action 9: Building=3, Floor=4, station
   MainType=EDU, MainFuncID=2
   Position: (113.3, 122.7, 5)
   Reward Breakdown:
-    main_function (EDU)      : +   5.60
+    main_function (EDU)      :   -9.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :   -9.00
 
-Action 10: Building=3, Floor=5, retail
+Action 10: Building=3, Floor=5, public_space
   MainType=EDU, MainFuncID=2
   Position: (113.3, 122.7, 6)
   Reward Breakdown:
     main_function (EDU)      :  -10.00
-    retail_public            :   -4.50
+    retail_public            :   -9.10
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :  -14.50
+    total                    :  -19.10
 
-Action 11: Building=4, Floor=4, MainFunction(EDU)
+Action 11: Building=4, Floor=4, green
   MainType=EDU, MainFuncID=1
   Position: (112.5, 125.0, 5)
   Reward Breakdown:
-    main_function (EDU)      : +   5.60
+    main_function (EDU)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :    6.00
 
-Action 12: Building=6, Floor=2, office
+Action 12: Building=6, Floor=2, green
   MainType=IND, MainFuncID=4
   Position: (125.4, 84.2, 3)
   Reward Breakdown:
     main_function (IND)      :  -15.00
     retail_public            : +   0.00
-    office                   : +   0.50
-    green                    : +   0.00
+    office                   : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :  -14.50
+    total                    :   -9.00

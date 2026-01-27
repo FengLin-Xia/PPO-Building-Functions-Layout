@@ -1,0 +1,68 @@
+=== Month 21 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=80, Floor=0, office
+  MainType=IND, MainFuncID=3
+  Position: (106.9, 81.2, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 2: Building=80, Floor=1, office
+  MainType=IND, MainFuncID=3
+  Position: (106.9, 81.2, 2)
+  Reward Breakdown:
+    main_function (IND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50
+
+Action 3: Building=81, Floor=0, green
+  MainType=IND, MainFuncID=3
+  Position: (130.6, 91.7, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 4: Building=81, Floor=1, green
+  MainType=IND, MainFuncID=3
+  Position: (130.6, 91.7, 2)
+  Reward Breakdown:
+    main_function (IND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   6.00
+    station                  : +   0.00
+    total                    :   -9.00
+
+Action 5: Building=82, Floor=0, office
+  MainType=IND, MainFuncID=3
+  Position: (128.8, 93.0, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 6: Building=82, Floor=1, office
+  MainType=IND, MainFuncID=3
+  Position: (128.8, 93.0, 2)
+  Reward Breakdown:
+    main_function (IND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50

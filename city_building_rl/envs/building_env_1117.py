@@ -25,6 +25,7 @@ from ..reward.rules import (
     GreenRule,
     StationRule,
     MainFunctionRatioRule,
+    ConsecutivePenaltyRule,
 )
 
 
@@ -77,15 +78,19 @@ class BuildingEnv1117(gym.Env):
         self.mode = mode
         
         # 创建奖励引擎
-        self.reward_engine = RewardEngine(
-            rules=[
-                RetailPublicRule(self.config),
-                OfficeRule(self.config),
-                GreenRule(self.config),
-                StationRule(self.config),
-                MainFunctionRatioRule(self.config),
-            ]
-        )
+        rules = [
+            RetailPublicRule(self.config),
+            OfficeRule(self.config),
+            GreenRule(self.config),
+            StationRule(self.config),
+            MainFunctionRatioRule(self.config),
+        ]
+        
+        # 如果连续段惩罚启用，添加该规则
+        if self.config.reward_consecutive_penalty.enabled:
+            rules.append(ConsecutivePenaltyRule(self.config))
+        
+        self.reward_engine = RewardEngine(rules=rules)
         
         # Episode状态
         self.current_month = 0
@@ -134,13 +139,13 @@ class BuildingEnv1117(gym.Env):
         """获取观测空间维度"""
         # 基础特征：月份、动作计数、可用slots数量、总slots数量
         base_dim = 4
-        # 环境选中的slot特征（选项A）：slot_id, x, y, height(4) + main_type_onehot(4)
-        selected_slot_dim = 8
-        # 最近建的slot特征（选项C）：slot_id, x, y, height, recent_func(5) + main_type_onehot(3)
-        recent_slot_dim = 8
+        # 环境选中的slot特征（选项A）：slot_id, x, y, height, max_height_norm, is_high_building, is_top_floor(7) + main_type_onehot(4)
+        selected_slot_dim = 11  # 从8维增加到11维（添加3个高度相关特征）
+        # 最近建的slot特征（选项C）：slot_id, x, y, height, recent_func, max_height_norm, is_high_building, is_top_floor(8) + main_type_onehot(3)
+        recent_slot_dim = 11  # 从8维增加到11维（添加3个高度相关特征）
         # 全局统计：平均高度、已建slot比例等
         global_stat_dim = 3
-        return base_dim + selected_slot_dim + recent_slot_dim + global_stat_dim  # 23维
+        return base_dim + selected_slot_dim + recent_slot_dim + global_stat_dim  # 从23维增加到29维
     
     def reset(self, *, seed: Optional[int] = None, options: Optional[Dict[str, Any]] = None) -> Tuple[np.ndarray, Dict[str, Any]]:
         """
@@ -277,13 +282,13 @@ class BuildingEnv1117(gym.Env):
         
         if slot_id is None:
             # 没有可用slot，返回零向量
-            selected_slot_features = np.zeros(8, dtype=np.float32)
+            selected_slot_features = np.zeros(11, dtype=np.float32)  # 从8维改为11维
         else:
             # 根据slot_id查找slot对象
             selected_slot = self.slot_pool.get_slot_by_id(slot_id)
             if selected_slot is None:
                 # slot不存在，返回零向量
-                selected_slot_features = np.zeros(8, dtype=np.float32)
+                selected_slot_features = np.zeros(11, dtype=np.float32)  # 从8维改为11维
             else:
                 # Slot ID归一化
                 max_slot_id = max([s.id for s in available_slots], default=1) if available_slots else 1
@@ -296,6 +301,11 @@ class BuildingEnv1117(gym.Env):
                 # 高度归一化（使用该slot的最大高度）
                 height_norm = selected_slot.height / max(1.0, float(selected_slot.max_height))
                 
+                # 新增：建筑高度相关特征（3维）
+                max_height_norm = selected_slot.max_height / 14.0  # 最大高度归一化（实际最大14层，14层时归一化为1.0）
+                is_high_building = 1.0 if selected_slot.max_height > 4 else 0.0  # 是否高建筑（>4层）
+                is_top_floor = 1.0 if (selected_slot.height == selected_slot.max_height - 1) else 0.0  # 当前层是否是顶层（修复：之前表示"下一层是否是顶层"）
+                
                 # 主功能类型one-hot（4维）
                 main_type_onehot = np.zeros(4, dtype=np.float32)
                 main_type_map = {"EDU": 0, "IND": 1, "RES": 2, "RND": 3}
@@ -303,7 +313,8 @@ class BuildingEnv1117(gym.Env):
                     main_type_onehot[main_type_map[selected_slot.main_type.value]] = 1.0
                 
                 selected_slot_features = np.concatenate([
-                    np.array([slot_id_norm, x_norm, y_norm, height_norm], dtype=np.float32),
+                    np.array([slot_id_norm, x_norm, y_norm, height_norm, 
+                              max_height_norm, is_high_building, is_top_floor], dtype=np.float32),
                     main_type_onehot
                 ])
         
@@ -312,7 +323,7 @@ class BuildingEnv1117(gym.Env):
         
         if recent_slot is None:
             # 没有最近建的slot（第一步），返回零向量
-            recent_slot_features = np.zeros(8, dtype=np.float32)
+            recent_slot_features = np.zeros(11, dtype=np.float32)  # 从8维改为11维
         else:
             slot = recent_slot['slot']
             func_id = recent_slot['func_id']
@@ -331,7 +342,12 @@ class BuildingEnv1117(gym.Env):
             # 最近建的功能ID归一化（0-17归一化到0-1）
             recent_func_norm = func_id / 17.0
             
-            # 主功能类型one-hot（3维，总共8维）
+            # 新增：建筑高度相关特征（3维）
+            max_height_norm = slot.max_height / 14.0  # 最大高度归一化（实际最大14层，14层时归一化为1.0）
+            is_high_building = 1.0 if slot.max_height > 4 else 0.0  # 是否高建筑（>4层）
+            is_top_floor = 1.0 if (slot.height == slot.max_height - 1) else 0.0  # 当前层是否是顶层（修复：之前表示"下一层是否是顶层"）
+            
+            # 主功能类型one-hot（3维，总共11维）
             main_type_onehot = np.zeros(3, dtype=np.float32)
             main_type_map = {"EDU": 0, "IND": 1, "RES": 2, "RND": 3}
             if slot.main_type.value in main_type_map:
@@ -340,7 +356,8 @@ class BuildingEnv1117(gym.Env):
                     main_type_onehot[idx] = 1.0
             
             recent_slot_features = np.concatenate([
-                np.array([slot_id_norm, x_norm, y_norm, height_norm, recent_func_norm], dtype=np.float32),
+                np.array([slot_id_norm, x_norm, y_norm, height_norm, recent_func_norm,
+                          max_height_norm, is_high_building, is_top_floor], dtype=np.float32),
                 main_type_onehot
             ])
         
@@ -483,18 +500,20 @@ class BuildingEnv1117(gym.Env):
         slot_id = self.current_selected_slot_id
         
         # 如果没有可用slot，检查是否可以进入新月份或结束episode
-        # 只有在达到最大月份数且没有可用slot时才结束episode
+        # 基于可用槽位判断：如果没有可用slot且没有新月份可加载，则结束episode
         if slot_id is None:
-            # 如果还没达到最大月份数，尝试进入新月份（如果动作预算已满）
-            if self.monthly_action_count >= self.env_1117.monthly_action_budget:
-                if self.current_month < self.env_1117.episode_months:
-                    # 进入新月份，可能会获得新的slot
-                    self._start_new_month()
-                    self._update_current_selected_slot()
-                    slot_id = self.current_selected_slot_id
+            # 检查是否还有新月份可加载
+            has_more_months = self.current_month < self.env_1117.episode_months
             
-            # 如果仍然没有可用slot，且已达到最大月份数，则结束episode
-            if slot_id is None and self.current_month >= self.env_1117.episode_months:
+            # 如果还有新月份且动作预算已满，尝试进入新月份
+            if has_more_months and self.monthly_action_count >= self.env_1117.monthly_action_budget:
+                # 进入新月份，可能会获得新的slot
+                self._start_new_month()
+                self._update_current_selected_slot()
+                slot_id = self.current_selected_slot_id
+            
+            # 如果仍然没有可用slot，且没有新月份可加载，则结束episode
+            if slot_id is None and not has_more_months:
                 terminated = True
                 truncated = False
                 reward = 0.0
@@ -504,11 +523,11 @@ class BuildingEnv1117(gym.Env):
                 reward += episode_end_reward
                 self.total_reward += episode_end_reward
                 action_mask = self._get_action_mask()
-                info = {"message": "No available slots and reached max months", "action_mask": action_mask}
+                info = {"message": "No available slots and no more months to load", "action_mask": action_mask}
                 obs = self._get_observation()
                 return obs, reward, terminated, truncated, info
             elif slot_id is None:
-                # 没有可用slot，但还没达到最大月份数
+                # 没有可用slot，但还有新月份可加载
                 # 允许继续执行动作（即使会失败），让动作预算继续增加，直到满了进入新月份
                 # 返回一个小的惩罚，表示当前没有可用动作，但继续正常流程
                 reward = -0.1
@@ -683,8 +702,13 @@ class BuildingEnv1117(gym.Env):
                 self._update_current_selected_slot()
         
         # 检查episode是否结束
-        # 如果当前月份已达到或超过最大月份数，则结束（不需要等到动作预算也达到）
-        if self.current_month >= self.env_1117.episode_months:
+        # 基于可用槽位判断：如果没有可用slot且没有新月份可加载，则结束episode
+        # 不再基于固定的月份数限制，而是基于实际可用槽位
+        has_more_months = self.current_month < self.env_1117.episode_months
+        available_slots = self.slot_pool.get_available_slots()
+        
+        if not available_slots and not has_more_months:
+            # 没有可用slot且没有新月份可加载，结束episode
             # 输出最后一个月份的动作（仅在推理模式下）
             if self.mode == "inference" and self.current_month in self.monthly_actions:
                 output_file = self.output_dir / f"actions_month_{self.current_month:02d}.txt"

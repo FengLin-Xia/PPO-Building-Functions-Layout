@@ -69,7 +69,7 @@ def main():
     step_count = 0
     done = False
     
-    while not done and env.current_month < max_months:
+    while not done and env.unwrapped.current_month < max_months:
         # 获取动作掩码
         action_mask = env.get_action_mask()
         
@@ -85,8 +85,8 @@ def main():
         
         # 显示进度
         if step_count % 5 == 0 or done:
-            month = info.get("month", env.current_month)
-            action_count = env.monthly_action_count
+            month = info.get("month", env.unwrapped.current_month)
+            action_count = env.unwrapped.monthly_action_count
             budget = cfg.env_1117.monthly_action_budget
             print(f"Step {step_count:4d} | Month {month:2d} | Action {action_count}/{budget} | Reward: {reward:7.2f} | Total: {total_reward:8.2f}")
         
@@ -94,7 +94,7 @@ def main():
             break
     
     # 强制输出所有动作和奖励明细（即使未完成完整episode）
-    print(f"\n推理完成（运行了{env.current_month}个月）")
+    print(f"\n推理完成（运行了{env.unwrapped.current_month}个月）")
     print(f"总步数: {step_count}")
     print(f"总奖励: {total_reward:.2f}")
     

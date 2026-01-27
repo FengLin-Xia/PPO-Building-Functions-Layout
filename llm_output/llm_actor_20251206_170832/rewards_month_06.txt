@@ -1,0 +1,90 @@
+=== Month 6 Reward Details ===
+Total Actions: 8
+
+Action 1: Building=14, Floor=0, public_space
+  MainType=EDU, MainFuncID=0
+  Position: (115.4, 115.3, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 2: Building=14, Floor=1, public_space
+  MainType=EDU, MainFuncID=0
+  Position: (115.4, 115.3, 2)
+  Reward Breakdown:
+    main_function (EDU)      :  -15.00
+    retail_public            : +   1.70
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -13.30
+
+Action 3: Building=15, Floor=0, MainFunction(EDU)
+  MainType=EDU, MainFuncID=1
+  Position: (111.6, 117.7, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=15, Floor=1, office
+  MainType=EDU, MainFuncID=1
+  Position: (111.6, 117.7, 2)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.50
+
+Action 5: Building=16, Floor=0, green
+  MainType=EDU, MainFuncID=0
+  Position: (111.8, 127.1, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 6: Building=16, Floor=1, green
+  MainType=EDU, MainFuncID=0
+  Position: (111.8, 127.1, 2)
+  Reward Breakdown:
+    main_function (EDU)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -15.00
+
+Action 7: Building=10, Floor=4, MainFunction(EDU)
+  MainType=EDU, MainFuncID=0
+  Position: (109.3, 124.0, 5)
+  Reward Breakdown:
+    main_function (EDU)      : +   5.60
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :   -4.40
+
+Action 8: Building=13, Floor=2, MainFunction(IND)
+  MainType=IND, MainFuncID=5
+  Position: (128.3, 76.7, 3)
+  Reward Breakdown:
+    main_function (IND)      : +   1.40
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    1.40

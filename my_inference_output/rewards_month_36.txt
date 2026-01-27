@@ -12,16 +12,16 @@ Action 1: Building=137, Floor=0, MainFunction(EDU)
     station                  : +   0.00
     total                    :    6.00
 
-Action 2: Building=138, Floor=0, office
+Action 2: Building=138, Floor=0, retail
   MainType=RES, MainFuncID=8
   Position: (96.2, 75.5, 1)
   Reward Breakdown:
     main_function (RES)      : +   0.00
-    retail_public            : +   0.00
+    retail_public            : +   2.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    0.00
+    total                    :    2.00
 
 Action 3: Building=139, Floor=0, MainFunction(RES)
   MainType=RES, MainFuncID=8
@@ -56,16 +56,16 @@ Action 5: Building=135, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 6: Building=135, Floor=3, MainFunction(RND)
+Action 6: Building=135, Floor=3, green
   MainType=RND
   Position: (135.0, 135.0, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    0.00
 
 Action 7: Building=136, Floor=2, MainFunction(RND)
   MainType=RND
@@ -78,13 +78,13 @@ Action 7: Building=136, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 8: Building=136, Floor=3, MainFunction(RND)
+Action 8: Building=136, Floor=3, green
   MainType=RND
   Position: (136.0, 136.0, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    0.00

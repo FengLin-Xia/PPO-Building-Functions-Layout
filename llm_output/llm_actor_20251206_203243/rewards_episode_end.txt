@@ -1,0 +1,8 @@
+=== Episode End Reward Details ===
+
+  main_function            : +    0.00
+  retail_public            : +    0.00
+  office_continuous        : +   36.00 (连续段奖励)
+  green                    : +    0.00
+  station_alignment        : +    0.00 (车站对齐奖励)
+  total                    :    36.00

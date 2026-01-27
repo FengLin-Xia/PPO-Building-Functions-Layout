@@ -67,24 +67,24 @@ Action 6: Building=57, Floor=2, station
     station                  : +   0.00
     total                    :   -5.00
 
-Action 7: Building=58, Floor=2, MainFunction(EDU)
+Action 7: Building=58, Floor=2, public_space
   MainType=EDU, MainFuncID=0
   Position: (115.3, 124.0, 3)
   Reward Breakdown:
-    main_function (EDU)      : +   5.80
-    retail_public            : +   0.00
+    main_function (EDU)      : +   0.00
+    retail_public            :   -8.60
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.80
+    total                    :   -8.60
 
-Action 8: Building=58, Floor=3, MainFunction(EDU)
+Action 8: Building=58, Floor=3, office
   MainType=EDU, MainFuncID=0
   Position: (115.3, 124.0, 4)
   Reward Breakdown:
-    main_function (EDU)      : +   5.70
+    main_function (EDU)      : +   0.00
     retail_public            : +   0.00
-    office                   : +   0.00
+    office                   : +   0.50
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    0.50

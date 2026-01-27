@@ -7,6 +7,7 @@ from .rules import (
     GreenRule,
     StationRule,
     MainFunctionRatioRule,
+    ConsecutivePenaltyRule,
 )
 
 __all__ = [
@@ -17,5 +18,6 @@ __all__ = [
     'GreenRule',
     'StationRule',
     'MainFunctionRatioRule',
+    'ConsecutivePenaltyRule',
 ]
 

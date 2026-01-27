@@ -135,22 +135,23 @@ class GreenRule(RewardRule):
         building = city_state.get_building_by_id(building_id)
         reward = 0.0
 
-        # 顶层奖励
+        # 获取建筑最大高度（兼容不同结构）
+        if hasattr(building, 'max_height'):
+            max_height = building.max_height
+        elif hasattr(building, 'MAX_HEIGHT'):
+            max_height = building.MAX_HEIGHT
+        else:
+            max_height = building.max_floors
+
+        # 顶层奖励（只有max_height > min_height_for_rooftop时生效）
         # 兼容Slot和BuildingState：
         # - Slot: height是当前高度，max_height是最大高度，顶层是height=max_height-1（对应floor_index=max_height-1，z=max_height）
         # - BuildingState: max_floors是总层数，顶层是max_floors-1
-        if hasattr(building, 'max_height'):
-            # Slot结构（新版本：使用max_height字段）
-            if floor_index == building.max_height - 1:
-                reward += green_cfg.rooftop_bonus
-        elif hasattr(building, 'MAX_HEIGHT'):
-            # Slot结构（向后兼容：如果还有MAX_HEIGHT属性）
-            if floor_index == building.MAX_HEIGHT - 1:
-                reward += green_cfg.rooftop_bonus
-        else:
-            # BuildingState结构
-            if floor_index == building.max_floors - 1:
-                reward += green_cfg.rooftop_bonus
+        # 调试：检查顶层奖励条件
+        is_high_building = max_height > green_cfg.min_height_for_rooftop
+        is_top_floor = floor_index == max_height - 1
+        if is_high_building and is_top_floor:
+            reward += green_cfg.rooftop_bonus
 
         # 与车站层相邻奖励
         # Slot的get_station_floors返回z值（1-based），需要转换为0-based索引比较
@@ -160,6 +161,51 @@ class GreenRule(RewardRule):
             if abs((z - 1) - floor_index) == 1:
                 reward += green_cfg.station_adjacency_bonus
                 break
+
+        # 绿地连续段惩罚（针对绿地连续段问题的专门惩罚）
+        # 第一层无法形成连续段，跳过检查
+        if floor_index > 0:
+            prev_z = floor_index  # 上一楼层的z值（1-based，因为floor_index是0-based，所以prev_z = floor_index对应上一层的z）
+            # 注意：building.layers的key是1-based的z值，floor_index是0-based
+            # 当前层是floor_index，对应z = floor_index + 1
+            # 上一层是floor_index - 1，对应z = floor_index
+            prev_func_id = building.layers.get(prev_z)
+            
+            # 如果上一楼层也是绿地，计算连续段长度
+            if prev_func_id == action_func_id:
+                consecutive_length = 1  # 当前楼层
+                # 向上查找连续段
+                for z in range(prev_z, 0, -1):  # 从上一楼层向上查找
+                    if building.layers.get(z) == action_func_id:
+                        consecutive_length += 1
+                    else:
+                        break
+                
+                # 检查是否超过阈值，只惩罚超过的部分
+                threshold = green_cfg.consecutive_penalty_threshold
+                if consecutive_length > threshold:
+                    excess = consecutive_length - threshold
+                    penalty = -excess * green_cfg.consecutive_penalty_per_layer
+                    reward += penalty
+
+        # Green数量控制（限制每栋建筑中green的数量）
+        # 统计当前建筑已有多少个green（包括当前动作）
+        # 注意：building.layers是已建成的层，不包括当前正在建造的层
+        green_count = sum(1 for func_id in building.layers.values() if func_id == 16)  # 16 = GREEN
+        if action_func_id == 16:  # 如果当前动作是green
+            green_count += 1  # 加上当前层
+        
+        # 根据建筑高度确定最大允许数量
+        if max_height > green_cfg.min_height_for_rooftop:  # 高度>4层
+            max_allowed = green_cfg.max_count_high_building  # 2个
+        else:  # 高度<=4层
+            max_allowed = green_cfg.max_count_low_building  # 1个
+        
+        # 如果超过阈值，给惩罚
+        if green_count > max_allowed:
+            excess = green_count - max_allowed
+            penalty = -excess * green_cfg.count_exceed_penalty
+            reward += penalty
 
         return reward
 
@@ -238,6 +284,43 @@ class MainFunctionRatioRule(RewardRule):
             if building is None:
                 return 0.0
             
+            # 检查是否是RES主功能在RND类型slot上使用（特殊规则）
+            res_in_rnd_cfg = self.cfg.reward_main.res_in_rnd
+            if (res_in_rnd_cfg.enabled and 
+                res_in_rnd_cfg.allow_cross_type and
+                building.main_type == MainFunctionType.RND):
+                res_ids = self.cfg.main_types["RES"].ids
+                if action_func_id in res_ids:
+                    # RES在RND类型slot上的特殊奖励
+                    mf_cfg = self.cfg.reward_main
+                    reward = 0.0
+                    
+                    # 1) 基础奖励
+                    reward += mf_cfg.step_bonus  # +5.0
+                    
+                    # 2) 靠近顶层奖励
+                    if res_in_rnd_cfg.top_proximity_weight > 0:
+                        # 获取slot的最大高度
+                        if hasattr(building, 'max_height'):
+                            max_height = building.max_height
+                        elif hasattr(building, 'MAX_HEIGHT'):
+                            max_height = building.MAX_HEIGHT
+                        else:
+                            max_height = building.max_floors
+                        
+                        if floor_index == max_height - 1:
+                            # 顶层：不给高度奖励（留给green）
+                            height_reward = res_in_rnd_cfg.top_floor_bonus  # 0.0
+                        else:
+                            # 非顶层：从次顶层向下衰减
+                            # 调整距离计算：次顶层距离=0，向下递增
+                            adjusted_distance = max_height - 2 - floor_index
+                            height_reward = max(0.0, 1.0 - res_in_rnd_cfg.top_proximity_alpha * adjusted_distance)
+                        
+                        reward += res_in_rnd_cfg.top_proximity_weight * height_reward
+                    
+                    return reward
+            
             # 如果slot有main_func_id，只允许该具体ID
             if hasattr(building, 'main_func_id') and building.main_func_id is not None:
                 if action_func_id != building.main_func_id:
@@ -303,6 +386,14 @@ class MainFunctionRatioRule(RewardRule):
         else:
             # 向后兼容：如果没有main_func_id，统计该类型的所有主功能ID
             main_type_ids = self.cfg.main_types[building.main_type.value].ids
+            
+            # 特殊处理：对于RND类型slot，只统计RND主功能ID，不统计RES
+            # RES在RND类型slot上不算主功能，会被主功能占比约束惩罚
+            if building.main_type == MainFunctionType.RND:
+                # 只统计RND主功能ID（9、10、11），不统计RES（6、7、8）
+                # main_type_ids已经是RND的ID列表，不需要修改
+                pass
+            
             main_count = sum(
                 1
                 for func_id in building.layers.values()
@@ -325,7 +416,107 @@ class MainFunctionRatioRule(RewardRule):
         注意：主功能占比约束惩罚已改为在 on_step 中实时计算，
         这里不再需要 episode_end 惩罚。如果后续发现需要弱兜底，
         可以在这里添加。
+        
+        新增：RND（研发）主功能的连续段奖励
         """
         # 完全删除 episode_end 惩罚，改为 step 实时惩罚
         # 如果后续发现需要弱兜底，可以在这里添加
+        
+        # RND（研发）主功能的连续段奖励
+        # 统计每个slot中连续RND主功能ID（9、10、11）的段长度
+        stack_cfg = self.cfg.reward_stack
+        rnd_type_ids = self.cfg.main_types["RND"].ids  # [9, 10, 11]
+        total = 0.0
+        
+        for b in city_state.buildings:
+            # 获取该slot的所有连续段
+            segments = b.get_function_segments()
+            
+            # 统计RND主功能ID的连续段
+            rnd_segments = []
+            for func_id, segment_lengths in segments.items():
+                if func_id in rnd_type_ids:  # 如果是RND主功能ID（9、10、11）
+                    rnd_segments.extend(segment_lengths)
+            
+            # 对每个连续段，如果长度 <= 4，给予奖励
+            for k in rnd_segments:
+                capped_k = min(k, stack_cfg.max_bonus_length)  # 封顶为4
+                total += capped_k * stack_cfg.bonus_per_layer
+        
+        return total
+
+
+@dataclass
+class ConsecutivePenaltyRule(RewardRule):
+    """
+    连续段惩罚规则
+    
+    如果连续同样功能的楼层太多（超过阈值），则给予惩罚。
+    惩罚只针对超过阈值的部分，例如：阈值=5，连续6层，惩罚 = -2.0（超过1层）
+    """
+    cfg: GlobalConfig
+
+    def on_step(
+        self,
+        city_state: SlotCityState,
+        building_id: int,
+        floor_index: int,
+        action_func_id: int,
+    ) -> float:
+        """
+        在每一步检查连续段长度，如果超过阈值则给予惩罚
+        
+        Args:
+            city_state: 城市状态
+            building_id: 当前建筑ID
+            floor_index: 当前楼层索引（0-based）
+            action_func_id: 当前选择的动作（功能ID）
+        
+        Returns:
+            惩罚值（负数或0）
+        """
+        # 1. 检查是否启用
+        penalty_cfg = self.cfg.reward_consecutive_penalty
+        if not penalty_cfg.enabled:
+            return 0.0
+        
+        # 2. 第一层没有上一楼层，无法形成连续段
+        if floor_index == 0:
+            return 0.0
+        
+        # 3. 获取当前建筑
+        building = city_state.get_building_by_id(building_id)
+        if building is None:
+            return 0.0
+        
+        # 4. 检查上一楼层是否与当前动作相同
+        # floor_index是0-based（当前要建的楼层），z是1-based（已建楼层的z值）
+        # 如果floor_index=1（要建第二层），上一楼层是z=1（第一层）
+        # 所以上一楼层的z = floor_index
+        prev_z = floor_index  # 上一楼层的z值
+        prev_func_id = building.layers.get(prev_z)
+        
+        if prev_func_id != action_func_id:
+            return 0.0  # 不是连续段
+        
+        # 5. 计算连续段长度
+        consecutive_length = 1  # 当前楼层
+        # 向上查找连续段
+        for z in range(prev_z, 0, -1):  # 从上一楼层向上查找
+            if building.layers.get(z) == action_func_id:
+                consecutive_length += 1
+            else:
+                break
+        
+        # 6. 检查是否超过阈值，只惩罚超过的部分
+        threshold = penalty_cfg.threshold
+        if consecutive_length > threshold:
+            excess = consecutive_length - threshold
+            penalty = -excess * penalty_cfg.penalty_per_layer
+            return penalty
+        
+        return 0.0
+
+    def on_episode_end(self, city_state: SlotCityState) -> float:
+        """Episode结束时不需要额外计算"""
         return 0.0

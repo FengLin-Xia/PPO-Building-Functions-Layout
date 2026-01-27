@@ -1,0 +1,79 @@
+=== Month 51 Reward Details ===
+Total Actions: 7
+
+Action 1: Building=193, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (71.7, 62.1, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=193, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (71.7, 62.1, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 3: Building=194, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (85.1, 82.0, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=194, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (85.1, 82.0, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 5: Building=195, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (72.0, 73.2, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 6: Building=195, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (72.0, 73.2, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 7: Building=192, Floor=2, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (81.1, 83.2, 3)
+  Reward Breakdown:
+    main_function (RES)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80

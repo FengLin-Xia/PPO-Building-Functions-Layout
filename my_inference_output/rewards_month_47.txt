@@ -1,27 +1,27 @@
 === Month 47 Reward Details ===
 Total Actions: 13
 
-Action 1: Building=176, Floor=0, public_space
+Action 1: Building=176, Floor=0, green
   MainType=RND, MainFuncID=10
   Position: (66.3, 73.3, 1)
   Reward Breakdown:
     main_function (RND)      : +   0.00
-    retail_public            : +   2.00
-    office                   : +   0.00
-    green                    : +   0.00
-    station                  : +   0.00
-    total                    :    2.00
-
-Action 2: Building=176, Floor=1, station
-  MainType=RND, MainFuncID=10
-  Position: (66.3, 73.3, 2)
-  Reward Breakdown:
-    main_function (RND)      :  -15.00
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :  -15.00
+    total                    :    0.00
+
+Action 2: Building=176, Floor=1, public_space
+  MainType=RND, MainFuncID=10
+  Position: (66.3, 73.3, 2)
+  Reward Breakdown:
+    main_function (RND)      :  -15.00
+    retail_public            : +   1.70
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -13.30
 
 Action 3: Building=177, Floor=0, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -67,16 +67,16 @@ Action 6: Building=178, Floor=1, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.90
 
-Action 7: Building=168, Floor=4, MainFunction(RES)
+Action 7: Building=168, Floor=4, green
   MainType=RES, MainFuncID=8
   Position: (79.6, 68.7, 5)
   Reward Breakdown:
-    main_function (RES)      : +   5.60
+    main_function (RES)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :    6.00
 
 Action 8: Building=170, Floor=2, MainFunction(RND)
   MainType=RND, MainFuncID=11
@@ -100,27 +100,27 @@ Action 9: Building=171, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 10: Building=171, Floor=3, MainFunction(RND)
+Action 10: Building=171, Floor=3, green
   MainType=RND, MainFuncID=11
   Position: (84.8, 76.3, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    6.00
 
-Action 11: Building=174, Floor=2, MainFunction(RES)
+Action 11: Building=174, Floor=2, public_space
   MainType=RES, MainFuncID=8
   Position: (75.4, 71.7, 3)
   Reward Breakdown:
-    main_function (RES)      : +   5.80
-    retail_public            : +   0.00
+    main_function (RES)      : +   0.00
+    retail_public            :   -8.60
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    5.80
+    total                    :   -8.60
 
 Action 12: Building=174, Floor=3, MainFunction(RES)
   MainType=RES, MainFuncID=8
@@ -133,13 +133,13 @@ Action 12: Building=174, Floor=3, MainFunction(RES)
     station                  : +   0.00
     total                    :    5.70
 
-Action 13: Building=175, Floor=2, station
+Action 13: Building=175, Floor=2, green
   MainType=RES, MainFuncID=7
   Position: (66.7, 71.3, 3)
   Reward Breakdown:
     main_function (RES)      :   -5.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :   -5.00
+    total                    :    1.00

@@ -128,7 +128,7 @@ def main():
         
         # 显示进度
         if step_count % 10 == 0 or done:
-            month = info.get("month", env.current_month)  # 优先从info获取，否则从env获取
+            month = info.get("month", env.unwrapped.current_month)  # 优先从info获取，否则从env获取
             action_count = env.monthly_action_count
             budget = env.env_1117.monthly_action_budget
             print(f"Step {step_count:4d} | Month {month:2d} | Action {action_count}/{budget} | Reward: {reward:7.2f} | Total: {total_reward:8.2f}")
@@ -146,7 +146,7 @@ def main():
     env_total_reward = env.unwrapped.total_reward
     print(f"Total reward (manual): {total_reward:.2f}")
     print(f"Total reward (from env): {env_total_reward:.2f}")
-    print(f"Final month: {env.current_month}")
+    print(f"Final month: {env.unwrapped.current_month}")
     print(f"Output directory: {output_dir}")
     
     # 使用环境内部的total_reward作为最终结果（与训练时一致）
@@ -186,7 +186,7 @@ def main():
         f.write(f"Total steps: {step_count}\n")
         f.write(f"Total reward (manual): {total_reward:.2f}\n")
         f.write(f"Total reward (from env): {env_total_reward:.2f}\n")
-        f.write(f"Final month: {env.current_month}\n")
+        f.write(f"Final month: {env.unwrapped.current_month}\n")
         f.write(f"Action files: {len(action_files)}\n")
         f.write(f"Reward detail files: {len(reward_files)}\n")
     

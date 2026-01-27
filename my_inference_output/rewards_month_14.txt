@@ -45,7 +45,7 @@ Action 4: Building=48, Floor=1, MainFunction(EDU)
     station                  : +   0.00
     total                    :    5.90
 
-Action 5: Building=49, Floor=0, office
+Action 5: Building=49, Floor=0, station
   MainType=EDU, MainFuncID=1
   Position: (103.3, 115.3, 1)
   Reward Breakdown:
@@ -53,8 +53,8 @@ Action 5: Building=49, Floor=0, office
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
-    station                  : +   0.00
-    total                    :    0.00
+    station                  :   -5.00
+    total                    :   -5.00
 
 Action 6: Building=49, Floor=1, MainFunction(EDU)
   MainType=EDU, MainFuncID=1
@@ -133,27 +133,27 @@ Action 12: Building=52, Floor=1, MainFunction(RES)
     station                  : +   0.00
     total                    :    5.90
 
-Action 13: Building=39, Floor=4, MainFunction(EDU)
+Action 13: Building=39, Floor=4, green
   MainType=EDU, MainFuncID=0
   Position: (115.9, 120.9, 5)
   Reward Breakdown:
-    main_function (EDU)      : +   5.60
+    main_function (EDU)      :   -3.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   7.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :    4.00
 
-Action 14: Building=41, Floor=4, MainFunction(RES)
+Action 14: Building=41, Floor=4, green
   MainType=RES, MainFuncID=7
   Position: (108.4, 118.1, 5)
   Reward Breakdown:
-    main_function (RES)      : +   5.60
+    main_function (RES)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.60
+    total                    :    6.00
 
 Action 15: Building=43, Floor=2, MainFunction(RES)
   MainType=RES, MainFuncID=7

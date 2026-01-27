@@ -2,7 +2,7 @@
 
   main_function            : +    0.00
   retail_public            : +    0.00
-  office_continuous        : +   41.00 (连续段奖励)
+  office_continuous        : +   19.00 (连续段奖励)
   green                    : +    0.00
-  station_alignment        : +   46.00 (车站对齐奖励)
-  total                    :    87.00
+  station_alignment        : +   34.00 (车站对齐奖励)
+  total                    :    53.00

@@ -1,0 +1,123 @@
+=== Month 45 Reward Details ===
+Total Actions: 11
+
+Action 1: Building=175, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (98.7, 73.5, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=176, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (72.6, 76.4, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=176, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (72.6, 76.4, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 4: Building=177, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (145.0, 89.4, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 5: Building=167, Floor=4, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (75.3, 78.7, 5)
+  Reward Breakdown:
+    main_function (RND)      : +   5.60
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :   -4.40
+
+Action 6: Building=167, Floor=5, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (75.3, 78.7, 6)
+  Reward Breakdown:
+    main_function (RND)      : +   5.50
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :   -9.50
+
+Action 7: Building=172, Floor=2, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (80.7, 80.9, 3)
+  Reward Breakdown:
+    main_function (RES)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 8: Building=172, Floor=3, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (80.7, 80.9, 4)
+  Reward Breakdown:
+    main_function (RES)      : +   5.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.70
+
+Action 9: Building=173, Floor=2, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (71.8, 80.9, 3)
+  Reward Breakdown:
+    main_function (RES)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 10: Building=174, Floor=2, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (80.3, 69.8, 3)
+  Reward Breakdown:
+    main_function (RES)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 11: Building=174, Floor=3, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (80.3, 69.8, 4)
+  Reward Breakdown:
+    main_function (RES)      : +   5.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.70

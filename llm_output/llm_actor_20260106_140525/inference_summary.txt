@@ -1,0 +1,15 @@
+LLM Actor-Reflection Inference Summary
+============================================================
+Method: LLM Actor-Reflection
+Reflection: Enabled
+Config: default
+Seed: None
+LLM API URL: https://api.openai.com/v1
+Model: gpt-3.5-turbo
+Temperature: 0.1
+Total steps: 1342
+Total reward (manual): 2119.30
+Total reward (from env): 2195.10
+Final month: 68
+Action files: 68
+Reward detail files: 68

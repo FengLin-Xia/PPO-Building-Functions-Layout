@@ -1,0 +1,68 @@
+=== Month 59 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=218, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (70.1, 77.1, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=218, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (70.1, 77.1, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 3: Building=219, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (95.3, 77.3, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=220, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (60.9, 69.1, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 5: Building=207, Floor=8, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (77.6, 77.1, 9)
+  Reward Breakdown:
+    main_function (RND)      : +   5.20
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -24.80
+
+Action 6: Building=207, Floor=9, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (77.6, 77.1, 10)
+  Reward Breakdown:
+    main_function (RND)      : +   5.10
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -29.90

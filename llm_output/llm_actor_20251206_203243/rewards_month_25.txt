@@ -1,0 +1,68 @@
+=== Month 25 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=98, Floor=0, retail
+  MainType=IND, MainFuncID=3
+  Position: (139.4, 88.3, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 2: Building=98, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (139.4, 88.3, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70
+
+Action 3: Building=99, Floor=0, retail
+  MainType=IND, MainFuncID=3
+  Position: (132.5, 93.9, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 4: Building=99, Floor=1, retail
+  MainType=IND, MainFuncID=3
+  Position: (132.5, 93.9, 2)
+  Reward Breakdown:
+    main_function (IND)      :  -15.00
+    retail_public            : +   1.70
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -13.30
+
+Action 5: Building=100, Floor=0, retail
+  MainType=IND, MainFuncID=3
+  Position: (104.7, 82.7, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 6: Building=100, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (104.7, 82.7, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70

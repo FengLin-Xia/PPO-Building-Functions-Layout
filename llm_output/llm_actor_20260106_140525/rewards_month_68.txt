@@ -1,0 +1,24 @@
+=== Month 68 Reward Details ===
+Total Actions: 2
+
+Action 1: Building=245, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (55.9, 72.1, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=244, Floor=2, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (69.5, 66.8, 3)
+  Reward Breakdown:
+    main_function (RND)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80

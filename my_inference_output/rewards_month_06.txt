@@ -23,7 +23,7 @@ Action 2: Building=14, Floor=1, MainFunction(EDU)
     station                  : +   0.00
     total                    :    5.90
 
-Action 3: Building=15, Floor=0, station
+Action 3: Building=15, Floor=0, green
   MainType=EDU, MainFuncID=1
   Position: (111.6, 117.7, 1)
   Reward Breakdown:
@@ -31,8 +31,8 @@ Action 3: Building=15, Floor=0, station
     retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
-    station                  :   -5.00
-    total                    :   -5.00
+    station                  : +   0.00
+    total                    :    0.00
 
 Action 4: Building=15, Floor=1, MainFunction(EDU)
   MainType=EDU, MainFuncID=1
@@ -56,7 +56,7 @@ Action 5: Building=16, Floor=0, MainFunction(EDU)
     station                  : +   0.00
     total                    :    6.00
 
-Action 6: Building=16, Floor=1, station
+Action 6: Building=16, Floor=1, green
   MainType=EDU, MainFuncID=0
   Position: (111.8, 127.1, 2)
   Reward Breakdown:
@@ -67,24 +67,24 @@ Action 6: Building=16, Floor=1, station
     station                  : +   0.00
     total                    :    0.00
 
-Action 7: Building=10, Floor=4, green
+Action 7: Building=10, Floor=4, retail
   MainType=EDU, MainFuncID=0
   Position: (109.3, 124.0, 5)
   Reward Breakdown:
-    main_function (EDU)      : +   0.00
-    retail_public            : +   0.00
+    main_function (EDU)      :   -9.00
+    retail_public            :   -8.80
     office                   : +   0.00
-    green                    : +   6.00
+    green                    : +   0.00
     station                  : +   0.00
-    total                    :    6.00
+    total                    :  -17.80
 
-Action 8: Building=13, Floor=2, station
+Action 8: Building=13, Floor=2, green
   MainType=IND, MainFuncID=5
   Position: (128.3, 76.7, 3)
   Reward Breakdown:
     main_function (IND)      :  -15.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :  -15.00
+    total                    :   -9.00

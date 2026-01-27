@@ -1,0 +1,167 @@
+=== Month 42 Reward Details ===
+Total Actions: 15
+
+Action 1: Building=163, Floor=0, MainFunction(EDU)
+  MainType=EDU, MainFuncID=0
+  Position: (136.4, 115.3, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=164, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (72.3, 65.3, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=164, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (72.3, 65.3, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 4: Building=165, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (67.7, 71.8, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 5: Building=165, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (67.7, 71.8, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 6: Building=166, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (142.0, 87.6, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 7: Building=148, Floor=10, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (79.8, 74.2, 11)
+  Reward Breakdown:
+    main_function (RND)      : +   5.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -35.00
+
+Action 8: Building=153, Floor=8, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (74.5, 74.5, 9)
+  Reward Breakdown:
+    main_function (RES)      : +   5.20
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -24.80
+
+Action 9: Building=153, Floor=9, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (74.5, 74.5, 10)
+  Reward Breakdown:
+    main_function (RES)      : +   5.10
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -29.90
+
+Action 10: Building=156, Floor=6, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (76.6, 71.4, 7)
+  Reward Breakdown:
+    main_function (RND)      : +   5.40
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.60
+
+Action 11: Building=156, Floor=7, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (76.6, 71.4, 8)
+  Reward Breakdown:
+    main_function (RND)      : +   5.30
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -19.70
+
+Action 12: Building=157, Floor=4, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (74.5, 68.7, 5)
+  Reward Breakdown:
+    main_function (RES)      : +   5.60
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :   -4.40
+
+Action 13: Building=158, Floor=4, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (77.4, 80.5, 5)
+  Reward Breakdown:
+    main_function (RES)      : +   5.60
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :   -4.40
+
+Action 14: Building=162, Floor=2, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (82.1, 77.2, 3)
+  Reward Breakdown:
+    main_function (RND)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 15: Building=162, Floor=3, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (82.1, 77.2, 4)
+  Reward Breakdown:
+    main_function (RND)      : +   5.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.70

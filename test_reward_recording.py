@@ -35,7 +35,7 @@ def main():
     obs, info = env.reset(options={"output_dir": str(output_dir)})
     
     print(f"\n开始测试，运行10个steps...")
-    print(f"当前月份: {env.current_month}")
+    print(f"当前月份: {env.unwrapped.current_month}")
     
     total_reward = 0.0
     step_count = 0
@@ -49,7 +49,7 @@ def main():
         total_reward += reward
         step_count += 1
         
-        month = info.get("month", env.current_month)
+        month = info.get("month", env.unwrapped.current_month)
         print(f"Step {step_count:3d} | Month {month:2d} | Reward: {reward:7.2f} | Total: {total_reward:8.2f}")
         
         if terminated or truncated:
@@ -59,7 +59,7 @@ def main():
     print(f"\n测试完成！")
     print(f"总步数: {step_count}")
     print(f"总奖励: {total_reward:.2f}")
-    print(f"当前月份: {env.current_month}")
+    print(f"当前月份: {env.unwrapped.current_month}")
     
     # 检查奖励明细记录
     print(f"\n检查奖励明细记录...")
@@ -104,4 +104,11 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+
 

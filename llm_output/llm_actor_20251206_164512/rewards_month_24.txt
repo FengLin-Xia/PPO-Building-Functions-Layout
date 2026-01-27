@@ -1,0 +1,123 @@
+=== Month 24 Reward Details ===
+Total Actions: 11
+
+Action 1: Building=92, Floor=0, retail
+  MainType=EDU, MainFuncID=0
+  Position: (110.1, 109.2, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 2: Building=92, Floor=1, retail
+  MainType=EDU, MainFuncID=0
+  Position: (110.1, 109.2, 2)
+  Reward Breakdown:
+    main_function (EDU)      :  -15.00
+    retail_public            : +   1.70
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -13.30
+
+Action 3: Building=93, Floor=0, retail
+  MainType=EDU, MainFuncID=0
+  Position: (119.7, 112.1, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 4: Building=93, Floor=1, retail
+  MainType=EDU, MainFuncID=0
+  Position: (119.7, 112.1, 2)
+  Reward Breakdown:
+    main_function (EDU)      :  -15.00
+    retail_public            : +   1.70
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -13.30
+
+Action 5: Building=94, Floor=0, retail
+  MainType=EDU, MainFuncID=1
+  Position: (120.2, 109.6, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 6: Building=94, Floor=1, office
+  MainType=EDU, MainFuncID=1
+  Position: (120.2, 109.6, 2)
+  Reward Breakdown:
+    main_function (EDU)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50
+
+Action 7: Building=95, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (140.9, 84.3, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 8: Building=95, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (140.9, 84.3, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 9: Building=96, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (104.1, 80.2, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 10: Building=96, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (104.1, 80.2, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 11: Building=97, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (128.3, 117.5, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00

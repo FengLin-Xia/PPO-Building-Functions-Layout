@@ -1,0 +1,90 @@
+=== Month 36 Reward Details ===
+Total Actions: 8
+
+Action 1: Building=137, Floor=0, retail
+  MainType=EDU, MainFuncID=0
+  Position: (94.9, 106.3, 1)
+  Reward Breakdown:
+    main_function (EDU)      : +   0.00
+    retail_public            : +   2.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    2.00
+
+Action 2: Building=138, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (96.2, 75.5, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=139, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (94.9, 106.3, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=140, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (96.0, 77.3, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 5: Building=135, Floor=2, MainFunction(RND)
+  MainType=RND
+  Position: (135.0, 135.0, 3)
+  Reward Breakdown:
+    main_function (RND)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 6: Building=135, Floor=3, MainFunction(RND)
+  MainType=RND
+  Position: (135.0, 135.0, 4)
+  Reward Breakdown:
+    main_function (RND)      : +   5.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.70
+
+Action 7: Building=136, Floor=2, MainFunction(RND)
+  MainType=RND
+  Position: (136.0, 136.0, 3)
+  Reward Breakdown:
+    main_function (RND)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80
+
+Action 8: Building=136, Floor=3, MainFunction(RND)
+  MainType=RND
+  Position: (136.0, 136.0, 4)
+  Reward Breakdown:
+    main_function (RND)      : +   5.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.70

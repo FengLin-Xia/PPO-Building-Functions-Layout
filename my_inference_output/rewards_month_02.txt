@@ -12,18 +12,18 @@ Action 1: Building=2, Floor=0, MainFunction(EDU)
     station                  : +   0.00
     total                    :    6.00
 
-Action 2: Building=2, Floor=1, retail
+Action 2: Building=2, Floor=1, MainFunction(EDU)
   MainType=EDU, MainFuncID=0
   Position: (110.0, 121.5, 2)
   Reward Breakdown:
-    main_function (EDU)      : +   0.00
-    retail_public            : +   1.70
+    main_function (EDU)      : +   5.90
+    retail_public            : +   0.00
     office                   : +   0.00
     green                    : +   0.00
     station                  : +   0.00
-    total                    :    1.70
+    total                    :    5.90
 
-Action 3: Building=3, Floor=0, green
+Action 3: Building=3, Floor=0, office
   MainType=EDU, MainFuncID=2
   Position: (113.3, 122.7, 1)
   Reward Breakdown:
@@ -67,24 +67,24 @@ Action 6: Building=4, Floor=1, MainFunction(EDU)
     station                  : +   0.00
     total                    :    5.90
 
-Action 7: Building=0, Floor=2, MainFunction(IND)
+Action 7: Building=0, Floor=2, green
   MainType=IND, MainFuncID=3
   Position: (122.3, 74.8, 3)
   Reward Breakdown:
-    main_function (IND)      : +   1.40
+    main_function (IND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    1.40
+    total                    :    6.00
 
-Action 8: Building=1, Floor=2, MainFunction(IND)
+Action 8: Building=1, Floor=2, green
   MainType=IND, MainFuncID=5
   Position: (120.0, 82.6, 3)
   Reward Breakdown:
-    main_function (IND)      : +   1.40
+    main_function (IND)      :  -15.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    1.40
+    total                    :   -9.00

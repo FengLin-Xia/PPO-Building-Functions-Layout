@@ -61,7 +61,7 @@ def test_inference_speed():
     start_time = time.time()
     reward_calc_time = 0.0
     
-    while not done and env.current_month < max_months:
+    while not done and env.unwrapped.current_month < max_months:
         step_start = time.time()
         
         # 获取动作掩码
@@ -83,7 +83,7 @@ def test_inference_speed():
         
         # 每10步显示一次进度
         if step_count % 10 == 0 or done:
-            month = info.get("month", env.current_month)
+            month = info.get("month", env.unwrapped.current_month)
             print(f"Step {step_count:3d} | Month {month:2d} | Reward: {reward:7.2f} | StepTime: {step_time*1000:.1f}ms")
         
         if done:
@@ -135,4 +135,11 @@ def test_inference_speed():
 
 if __name__ == "__main__":
     test_inference_speed()
+
+
+
+
+
+
+
 

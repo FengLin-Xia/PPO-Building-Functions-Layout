@@ -19,6 +19,16 @@ class LayerFunctionConfig:
 
 
 @dataclass
+class ResInRndConfig:
+    """RES在RND类型slot上的特殊规则配置"""
+    enabled: bool = True  # 是否启用RES在RND类型slot上的特殊规则
+    allow_cross_type: bool = True  # 允许RES在RND类型slot上使用
+    top_proximity_weight: float = 2.0  # 靠近顶层奖励权重
+    top_proximity_alpha: float = 0.2  # 距离顶层衰减系数
+    top_floor_bonus: float = 0.0  # 顶层奖励（设为0，留给green）
+
+
+@dataclass
 class RewardMainFunctionConfig:
     min_ratio: float
     penalty: float
@@ -30,6 +40,7 @@ class RewardMainFunctionConfig:
     ind_ground_weight: float = 2.0  # IND底层奖励权重（类似retail/public）
     ind_ground_alpha: float = 0.15  # IND底层奖励衰减系数（类似retail/public）
     ind_non_ground_penalty: float = 5.0  # IND底层外惩罚（floor_index > 0时给惩罚）
+    res_in_rnd: ResInRndConfig = field(default_factory=ResInRndConfig)  # RES在RND类型slot上的特殊规则
 
 
 @dataclass
@@ -58,6 +69,12 @@ class RewardOfficeConfig:
 class RewardGreenConfig:
     rooftop_bonus: float
     station_adjacency_bonus: float
+    consecutive_penalty_threshold: int = 2  # 绿地连续段阈值，超过此值会惩罚
+    consecutive_penalty_per_layer: float = 10.0  # 每超过阈值1层扣的分
+    min_height_for_rooftop: int = 5  # 顶层奖励的最小建筑高度（只有max_height > 4时生效）
+    max_count_low_building: int = 1  # 低建筑（高度<=4层）允许的最大green数量
+    max_count_high_building: int = 2  # 高建筑（高度>4层）允许的最大green数量
+    count_exceed_penalty: float = 5.0  # 每超过1个green的惩罚值
 
 
 @dataclass
@@ -65,6 +82,13 @@ class RewardStationConfig:
     forbid_ground: bool
     ground_penalty: float
     alignment_weight: float
+
+
+@dataclass
+class RewardConsecutivePenaltyConfig:
+    enabled: bool
+    penalty_per_layer: float
+    threshold: int  # 所有功能的连续段阈值
 
 
 @dataclass
@@ -140,6 +164,7 @@ class GlobalConfig:
     reward_office: RewardOfficeConfig
     reward_green: RewardGreenConfig
     reward_station: RewardStationConfig
+    reward_consecutive_penalty: RewardConsecutivePenaltyConfig
     env: EnvConfig
     env_1117: Optional[Env1117Config] = None
     training: Optional[TrainingConfig] = None
@@ -328,6 +353,13 @@ def load_config(path: str | None = None) -> GlobalConfig:
             ind_ground_weight=reward_cfg["main_function"].get("ind_ground_weight", 2.0),
             ind_ground_alpha=reward_cfg["main_function"].get("ind_ground_alpha", 0.15),
             ind_non_ground_penalty=reward_cfg["main_function"].get("ind_non_ground_penalty", 5.0),
+            res_in_rnd=ResInRndConfig(
+                enabled=reward_cfg["main_function"].get("res_in_rnd", {}).get("enabled", True),
+                allow_cross_type=reward_cfg["main_function"].get("res_in_rnd", {}).get("allow_cross_type", True),
+                top_proximity_weight=reward_cfg["main_function"].get("res_in_rnd", {}).get("top_proximity_weight", 2.0),
+                top_proximity_alpha=reward_cfg["main_function"].get("res_in_rnd", {}).get("top_proximity_alpha", 0.2),
+                top_floor_bonus=reward_cfg["main_function"].get("res_in_rnd", {}).get("top_floor_bonus", 0.0),
+            ),
         ),
         reward_stack=RewardStackConfig(
             max_bonus_length=reward_cfg["stack"]["max_bonus_length"],
@@ -348,11 +380,22 @@ def load_config(path: str | None = None) -> GlobalConfig:
         reward_green=RewardGreenConfig(
             rooftop_bonus=reward_cfg["green"]["rooftop_bonus"],
             station_adjacency_bonus=reward_cfg["green"]["station_adjacency_bonus"],
+            consecutive_penalty_threshold=reward_cfg["green"].get("consecutive_penalty_threshold", 2),
+            consecutive_penalty_per_layer=reward_cfg["green"].get("consecutive_penalty_per_layer", 10.0),
+            min_height_for_rooftop=reward_cfg["green"].get("min_height_for_rooftop", 5),
+            max_count_low_building=reward_cfg["green"].get("max_count_low_building", 1),
+            max_count_high_building=reward_cfg["green"].get("max_count_high_building", 2),
+            count_exceed_penalty=reward_cfg["green"].get("count_exceed_penalty", 5.0),
         ),
         reward_station=RewardStationConfig(
             forbid_ground=reward_cfg["station"]["forbid_ground"],
             ground_penalty=reward_cfg["station"]["ground_penalty"],
             alignment_weight=reward_cfg["station"]["alignment_weight"],
+        ),
+        reward_consecutive_penalty=RewardConsecutivePenaltyConfig(
+            enabled=reward_cfg["consecutive_penalty"].get("enabled", True),
+            penalty_per_layer=reward_cfg["consecutive_penalty"].get("penalty_per_layer", 2.0),
+            threshold=reward_cfg["consecutive_penalty"].get("threshold", 5),
         ),
         env=EnvConfig(
             max_floors_default=env_cfg["max_floors_default"],

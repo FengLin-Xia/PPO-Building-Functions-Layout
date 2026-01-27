@@ -1,0 +1,57 @@
+=== Month 64 Reward Details ===
+Total Actions: 5
+
+Action 1: Building=233, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=8
+  Position: (58.7, 77.7, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=234, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=6
+  Position: (56.9, 75.4, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 3: Building=235, Floor=0, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (69.7, 74.3, 1)
+  Reward Breakdown:
+    main_function (RES)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=235, Floor=1, MainFunction(RES)
+  MainType=RES, MainFuncID=7
+  Position: (69.7, 74.3, 2)
+  Reward Breakdown:
+    main_function (RES)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 5: Building=230, Floor=2, MainFunction(RND)
+  MainType=RND, MainFuncID=10
+  Position: (71.6, 82.9, 3)
+  Reward Breakdown:
+    main_function (RND)      : +   5.80
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.80

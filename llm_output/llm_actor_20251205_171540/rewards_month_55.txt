@@ -1,0 +1,68 @@
+=== Month 55 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=201, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (86.4, 64.6, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 2: Building=201, Floor=1, office
+  MainType=RND, MainFuncID=11
+  Position: (86.4, 64.6, 2)
+  Reward Breakdown:
+    main_function (RND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50
+
+Action 3: Building=202, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (71.6, 62.6, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 4: Building=202, Floor=1, office
+  MainType=RND, MainFuncID=11
+  Position: (71.6, 62.6, 2)
+  Reward Breakdown:
+    main_function (RND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50
+
+Action 5: Building=203, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (76.0, 82.4, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 6: Building=203, Floor=1, office
+  MainType=RND, MainFuncID=11
+  Position: (76.0, 82.4, 2)
+  Reward Breakdown:
+    main_function (RND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50

@@ -9,6 +9,7 @@ from .rules import (
     GreenRule,
     StationRule,
     MainFunctionRatioRule,
+    ConsecutivePenaltyRule,
 )
 
 
@@ -60,6 +61,8 @@ class RewardEngine:
                 detailed["green"] = reward
             elif isinstance(rule, StationRule):
                 detailed["station"] = reward
+            elif isinstance(rule, ConsecutivePenaltyRule):
+                detailed["consecutive_penalty"] = reward
             else:
                 # 未知规则类型，使用类名
                 detailed[rule.__class__.__name__] = reward

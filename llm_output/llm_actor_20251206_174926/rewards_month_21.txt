@@ -1,0 +1,68 @@
+=== Month 21 Reward Details ===
+Total Actions: 6
+
+Action 1: Building=80, Floor=0, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (106.9, 81.2, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   7.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    7.00
+
+Action 2: Building=80, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (106.9, 81.2, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70
+
+Action 3: Building=81, Floor=0, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (130.6, 91.7, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   7.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    7.00
+
+Action 4: Building=81, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (130.6, 91.7, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70
+
+Action 5: Building=82, Floor=0, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (128.8, 93.0, 1)
+  Reward Breakdown:
+    main_function (IND)      : +   7.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    7.00
+
+Action 6: Building=82, Floor=1, MainFunction(IND)
+  MainType=IND, MainFuncID=3
+  Position: (128.8, 93.0, 2)
+  Reward Breakdown:
+    main_function (IND)      : +   6.70
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.70

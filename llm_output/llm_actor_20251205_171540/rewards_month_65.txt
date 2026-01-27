@@ -1,0 +1,46 @@
+=== Month 65 Reward Details ===
+Total Actions: 4
+
+Action 1: Building=231, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (60.8, 80.9, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 2: Building=232, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (87.7, 78.3, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00
+
+Action 3: Building=232, Floor=1, office
+  MainType=RND, MainFuncID=11
+  Position: (87.7, 78.3, 2)
+  Reward Breakdown:
+    main_function (RND)      :  -15.00
+    retail_public            : +   0.00
+    office                   : +   0.50
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :  -14.50
+
+Action 4: Building=233, Floor=0, office
+  MainType=RND, MainFuncID=11
+  Position: (59.9, 78.9, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   0.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    0.00

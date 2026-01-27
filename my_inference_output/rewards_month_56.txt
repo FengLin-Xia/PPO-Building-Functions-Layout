@@ -67,13 +67,13 @@ Action 6: Building=203, Floor=2, MainFunction(RND)
     station                  : +   0.00
     total                    :    5.80
 
-Action 7: Building=203, Floor=3, MainFunction(RND)
+Action 7: Building=203, Floor=3, green
   MainType=RND, MainFuncID=11
   Position: (76.0, 82.4, 4)
   Reward Breakdown:
-    main_function (RND)      : +   5.70
+    main_function (RND)      : +   0.00
     retail_public            : +   0.00
     office                   : +   0.00
-    green                    : +   0.00
+    green                    : +   6.00
     station                  : +   0.00
-    total                    :    5.70
+    total                    :    6.00

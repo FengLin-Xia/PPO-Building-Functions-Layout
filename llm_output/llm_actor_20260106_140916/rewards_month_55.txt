@@ -1,0 +1,57 @@
+=== Month 55 Reward Details ===
+Total Actions: 5
+
+Action 1: Building=206, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (92.3, 77.2, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 2: Building=206, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (92.3, 77.2, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 3: Building=207, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (77.6, 77.1, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
+
+Action 4: Building=207, Floor=1, MainFunction(RND)
+  MainType=RND, MainFuncID=11
+  Position: (77.6, 77.1, 2)
+  Reward Breakdown:
+    main_function (RND)      : +   5.90
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    5.90
+
+Action 5: Building=208, Floor=0, MainFunction(RND)
+  MainType=RND, MainFuncID=9
+  Position: (94.5, 75.1, 1)
+  Reward Breakdown:
+    main_function (RND)      : +   6.00
+    retail_public            : +   0.00
+    office                   : +   0.00
+    green                    : +   0.00
+    station                  : +   0.00
+    total                    :    6.00
